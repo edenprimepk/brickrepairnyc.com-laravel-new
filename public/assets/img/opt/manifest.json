@@ -1,0 +1,488 @@
+{
+ "blog-1.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "hash": "91486e378d0b",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1600
+  ],
+  "slug": "blog-1"
+ },
+ "blog-2.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "hash": "53c451654340",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1600
+  ],
+  "slug": "blog-2"
+ },
+ "blog-3.jpg": {
+  "width": 2040,
+  "height": 1536,
+  "hash": "9ac9e7a05fec",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "blog-3"
+ },
+ "blog-4.jpg": {
+  "width": 2048,
+  "height": 1152,
+  "hash": "9a09006dfd91",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "blog-4"
+ },
+ "blog-5.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "hash": "76b9c1a7e3cb",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1600
+  ],
+  "slug": "blog-5"
+ },
+ "choose-1.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "hash": "5abbe4335c85",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "choose-1"
+ },
+ "choose-2.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "hash": "4a446a878ba7",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "choose-2"
+ },
+ "choose-3.jpg": {
+  "width": 1536,
+  "height": 2040,
+  "hash": "e3858ce6edd7",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1536
+  ],
+  "slug": "choose-3"
+ },
+ "choose-4.jpg": {
+  "width": 1536,
+  "height": 2048,
+  "hash": "67a93800c7a9",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1536
+  ],
+  "slug": "choose-4"
+ },
+ "favicon.jpg": {
+  "width": 75,
+  "height": 75,
+  "hash": "2b51efca023f",
+  "alpha": false,
+  "widths": [
+   75
+  ],
+  "slug": "favicon"
+ },
+ "image-1.jpg": {
+  "width": 2048,
+  "height": 1152,
+  "hash": "0e1f0cf295d4",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "image-1"
+ },
+ "image-2.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "hash": "d5a29a2a30f8",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "image-2"
+ },
+ "image-3.jpg": {
+  "width": 1200,
+  "height": 1600,
+  "hash": "ecf4fe69244d",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "image-3"
+ },
+ "img-avatar.jpg": {
+  "width": 150,
+  "height": 150,
+  "hash": "10d181219b07",
+  "alpha": false,
+  "widths": [
+   150
+  ],
+  "slug": "img-avatar"
+ },
+ "img-content-01.jpg": {
+  "width": 1200,
+  "height": 801,
+  "hash": "55e1cd8bf3a4",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "img-content-01"
+ },
+ "img-content-02.jpg": {
+  "width": 720,
+  "height": 396,
+  "hash": "a1e00b6f1268",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   720
+  ],
+  "slug": "img-content-02"
+ },
+ "img-content-03.jpg": {
+  "width": 1200,
+  "height": 800,
+  "hash": "d22b6cc20b92",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "img-content-03"
+ },
+ "img-content-04.jpg": {
+  "width": 980,
+  "height": 700,
+  "hash": "9e8a75a63f21",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   980
+  ],
+  "slug": "img-content-04"
+ },
+ "img-header.jpg": {
+  "width": 1200,
+  "height": 800,
+  "hash": "6137325724ea",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1200
+  ],
+  "slug": "img-header"
+ },
+ "img-logo-footer.png": {
+  "width": 173,
+  "height": 45,
+  "hash": "8f44f719ec0e",
+  "alpha": true,
+  "widths": [
+   173
+  ],
+  "slug": "img-logo-footer"
+ },
+ "img-logo.png": {
+  "width": 1000,
+  "height": 250,
+  "hash": "8a07ea4bbcc0",
+  "alpha": true,
+  "widths": [
+   400,
+   640,
+   960,
+   1000
+  ],
+  "slug": "img-logo"
+ },
+ "newimg1.jpg": {
+  "width": 2040,
+  "height": 1536,
+  "hash": "cfcc8191e13c",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "newimg1"
+ },
+ "services/a-mason-applies-cement-to-a-brick-to-build-a-wall-2025-01-08-09-24-38-utc_1_1_11zon.webp": {
+  "width": 5616,
+  "height": 3744,
+  "hash": "e475a0989c73",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-a-mason-applies-cement-to-a-brick-to-build-a-wall-2025-01-08-09-24-38-utc-1-1-11zon"
+ },
+ "services/brick parapet.webp": {
+  "width": 800,
+  "height": 533,
+  "hash": "7dc0f44f67de",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   800
+  ],
+  "slug": "services-brick-parapet"
+ },
+ "services/brick steps repair.webp": {
+  "width": 960,
+  "height": 635,
+  "hash": "33943b442f40",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960
+  ],
+  "slug": "services-brick-steps-repair"
+ },
+ "services/bricklayer-puts-bricks-to-make-a-wall-2024-10-18-08-17-59-utc_2_2_11zon.webp": {
+  "width": 5616,
+  "height": 3744,
+  "hash": "420ac99a3cf8",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-bricklayer-puts-bricks-to-make-a-wall-2024-10-18-08-17-59-utc-2-2-11zon"
+ },
+ "services/industrial-worker-using-an-grinder-for-cutting-and-2024-09-22-23-56-31-utc_3_3_11zon.webp": {
+  "width": 6016,
+  "height": 4016,
+  "hash": "b0ada7dcd8a8",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-industrial-worker-using-an-grinder-for-cutting-and-2024-09-22-23-56-31-utc-3-3-11zon"
+ },
+ "services/person-touching-weathered-brick-wall-2025-02-20-05-41-17-utc_4_11zon.webp": {
+  "width": 7360,
+  "height": 4912,
+  "hash": "227508c678f4",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-person-touching-weathered-brick-wall-2025-02-20-05-41-17-utc-4-11zon"
+ },
+ "services/steptodown.com254736_5_5_11zon.webp": {
+  "width": 1224,
+  "height": 818,
+  "hash": "09902aa4e909",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1224
+  ],
+  "slug": "services-steptodown-com254736-5-5-11zon"
+ },
+ "services/steptodown.com326603_6_11zon.webp": {
+  "width": 1224,
+  "height": 816,
+  "hash": "c39265714df8",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1224
+  ],
+  "slug": "services-steptodown-com326603-6-11zon"
+ },
+ "services/steptodown.com345263_7_7_11zon.webp": {
+  "width": 1224,
+  "height": 814,
+  "hash": "212cdeb8fe5c",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1224
+  ],
+  "slug": "services-steptodown-com345263-7-7-11zon"
+ },
+ "services/steptodown.com445426_8_8_11zon.webp": {
+  "width": 1224,
+  "height": 918,
+  "hash": "5b3d5dc0e5e4",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1224
+  ],
+  "slug": "services-steptodown-com445426-8-8-11zon"
+ },
+ "services/warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-01-07-59-utc_9_11zon.webp": {
+  "width": 4200,
+  "height": 2800,
+  "hash": "204265bf9e8d",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-01-07-59-utc-9-11zon"
+ },
+ "services/warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-15-23-47-utc_10_11zon.webp": {
+  "width": 4320,
+  "height": 2880,
+  "hash": "cd7ff8d10a8d",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "services-warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-15-23-47-utc-10-11zon"
+ },
+ "steptodown.com445426_8_8_11zon.jpg": {
+  "width": 1224,
+  "height": 843,
+  "hash": "4fba8bee279e",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1224
+  ],
+  "slug": "steptodown-com445426-8-8-11zon"
+ },
+ "testimonials.jpg": {
+  "width": 1600,
+  "height": 1200,
+  "hash": "54508591c2a6",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1600
+  ],
+  "slug": "testimonials"
+ },
+ "who-we-are.jpg": {
+  "width": 2048,
+  "height": 1152,
+  "hash": "52f5a479a711",
+  "alpha": false,
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "slug": "who-we-are"
+ }
+}

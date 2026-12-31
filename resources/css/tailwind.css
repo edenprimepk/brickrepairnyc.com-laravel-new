@@ -1,0 +1,166 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --header-h: 76px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-h) + 16px);
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-stoneish-50 font-sans text-ink-700 antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display text-ink-950;
+        text-wrap: balance;
+    }
+
+    h1 { @apply text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl; }
+    h2 { @apply text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl; }
+    h3 { @apply text-xl font-bold leading-snug sm:text-2xl; }
+
+    p { text-wrap: pretty; }
+
+    /* Grid and flex children default to min-width:auto, which lets wide
+       intrinsic content (selects, long words, images) blow out the layout. */
+    select,
+    textarea {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-stoneish-50;
+    }
+
+    ::selection {
+        @apply bg-amber-400 text-ink-950;
+    }
+}
+
+@layer components {
+    /* ---------- Buttons ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.08em] transition duration-200 ease-out;
+    }
+    .btn-primary {
+        @apply btn bg-amber-500 text-ink-950 shadow-card hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-lift active:translate-y-0;
+    }
+    .btn-clay {
+        @apply btn bg-clay-600 text-white shadow-card hover:-translate-y-0.5 hover:bg-clay-500 hover:shadow-lift active:translate-y-0;
+    }
+    .btn-dark {
+        @apply btn bg-ink-950 text-white hover:-translate-y-0.5 hover:bg-ink-800 active:translate-y-0;
+    }
+    .btn-outline {
+        @apply btn border border-ink-950/20 bg-transparent text-ink-950 hover:border-ink-950 hover:bg-ink-950 hover:text-white;
+    }
+    .btn-ghost-light {
+        @apply btn border border-white/30 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-ink-950;
+    }
+
+    /* ---------- Eyebrow / labels ---------- */
+    .eyebrow {
+        @apply inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.22em] text-clay-600;
+    }
+    .eyebrow-light {
+        @apply inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.22em] text-amber-400;
+    }
+
+    /* ---------- Section rhythm ---------- */
+    .section { @apply py-16 sm:py-20 lg:py-24; }
+    .section-tight { @apply py-12 sm:py-16; }
+
+    /* ---------- Forms ---------- */
+    /* min-w-0: a <select> is sized by its widest option and will otherwise
+       stretch its grid track past a narrow viewport. */
+    .field {
+        @apply block w-full min-w-0 rounded-lg border border-stoneish-200 bg-white px-4 py-3 text-[15px] text-ink-900 shadow-sm transition placeholder:text-ink-500/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25;
+    }
+    .field-dark {
+        @apply block w-full min-w-0 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-3 text-[15px] text-white transition placeholder:text-white/45 focus:border-amber-400 focus:bg-white/10 focus:ring-2 focus:ring-amber-400/30;
+    }
+    .field-label {
+        @apply mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-ink-600;
+    }
+    .field-label-dark {
+        @apply mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-white/70;
+    }
+    .field-error { @apply mt-1.5 block text-xs font-medium text-clay-500; }
+    .field-error-dark { @apply mt-1.5 block text-xs font-medium text-amber-300; }
+
+    /* ---------- Cards ---------- */
+    .card {
+        @apply rounded-xl border border-stoneish-200 bg-white shadow-card transition duration-300;
+    }
+    .card-hover {
+        @apply card hover:-translate-y-1 hover:border-stoneish-300 hover:shadow-lift;
+    }
+
+
+    /* ---------- Scroll reveal (JS adds .reveal, then .is-revealed) ---------- */
+    .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+    .reveal[data-reveal-delay='1'] { transition-delay: 90ms; }
+    .reveal[data-reveal-delay='2'] { transition-delay: 180ms; }
+    .reveal[data-reveal-delay='3'] { transition-delay: 270ms; }
+    .reveal[data-reveal-delay='4'] { transition-delay: 360ms; }
+
+    /* ---------- Mortar rule: the hairline between brick courses ---------- */
+    .mortar-rule {
+        @apply h-px w-full bg-gradient-to-r from-transparent via-stoneish-300 to-transparent;
+    }
+}
+
+@layer utilities {
+    /*
+     * Skip style, layout and paint for repeated blocks while they are off screen.
+     * Applied per card rather than per section: a card's height is predictable, so
+     * contain-intrinsic-size keeps the scroll height close to the truth, and the
+     * `auto` keyword makes it exact once a card has been rendered one time.
+     */
+    .cv-card {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 460px;
+    }
+
+    .cv-row {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 92px;
+    }
+
+    .text-shadow-hero { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
+    .anim-delay-1 { animation-delay: 80ms; }
+    .anim-delay-2 { animation-delay: 160ms; }
+    .anim-delay-3 { animation-delay: 240ms; }
+}
+
+/* Admin-authored blog HTML: give legacy markup a sane baseline. */
+.prose :where(img):not(:where([class~='not-prose'] *)) {
+    @apply w-full rounded-xl border border-stoneish-200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

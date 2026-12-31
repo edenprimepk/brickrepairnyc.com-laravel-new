@@ -7,12 +7,24 @@
         "watch-poll": "mix watch -- --watch-options-poll=1000",
         "hot": "mix watch --hot",
         "prod": "npm run production",
-        "production": "mix --production"
+        "production": "mix --production",
+        "build:css": "tailwindcss -i resources/css/tailwind.css -o public/assets/css/app.css --minify && tailwindcss -c tailwind.prose.config.js -i resources/css/prose.css -o public/assets/css/prose.css --minify",
+        "watch:css": "tailwindcss -i resources/css/tailwind.css -o public/assets/css/app.css --watch",
+        "build:js": "esbuild resources/js/site.js --bundle --minify --target=es2019 --outfile=public/assets/js/site.js",
+        "build:img": "node scripts/optimize-images.mjs",
+        "build": "npm run build:css && npm run build:js",
+        "watch:js": "esbuild resources/js/site.js --bundle --minify --target=es2019 --outfile=public/assets/js/site.js --watch",
+        "build:fonts": "node scripts/fetch-fonts.mjs",
+        "build:all": "npm run build:img && npm run build:css && npm run build:js"
     },
     "devDependencies": {
+        "@tailwindcss/typography": "^0.5.20",
         "axios": "^0.21",
+        "esbuild": "^0.28.2",
         "laravel-mix": "^6.0.6",
         "lodash": "^4.17.19",
-        "postcss": "^8.1.14"
+        "postcss": "^8.1.14",
+        "sharp": "^0.35.4",
+        "tailwindcss": "^3.4.19"
     }
 }

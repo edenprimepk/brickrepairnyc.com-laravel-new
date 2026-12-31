@@ -1,0 +1,9 @@
+/*
+ * Typography styles for the two long-form pages (blog post, terms of use).
+ * Kept out of the main bundle because @tailwindcss/typography is about 20 KB,
+ * 29% of the stylesheet, and the other fifteen pages never use a `prose` class.
+ *
+ * Components only. See the note in tailwind.prose.config.js about why this file
+ * must not emit utilities.
+ */
+@tailwind components;

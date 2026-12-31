@@ -1,93 +1,25 @@
 @extends('components.master-layout')
+
+@php
+
+    $service = config('site.services.brick-wall-repair');
+
+@endphp
 @section('meta-tags')
-    <meta name="description"
-        content="Professional brick wall repair services for residential and commercial properties across NYC. Contact us today for high-quality masonry solutions.
+    <title>Expert Brick Wall Repair Services in New York City</title>
+    <meta name="description" content="Professional brick wall repair services for residential and commercial properties across NYC. Contact us today for high-quality masonry solutions.">
+@endsection
 
-
-
-">
-    <title>Expert Brick Wall Repair Services in New York City
-
-
-
-    </title>
+@section('og-tags')
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Expert Brick Wall Repair Services in New York City" />
+    <meta property="og:description" content="Professional brick wall repair services for residential and commercial properties across NYC. Contact us today for high-quality masonry solutions." />
+    <meta property="og:url" content="{{ url('brick-wall-repair') }}" />
+    <meta property="og:site_name" content="Falcon Brickworks NYC" />
+    <meta property="og:image" content="{{ asset('assets/img/' . $service['image']) }}" />
+    <meta name="twitter:card" content="summary_large_image" />
 @endsection
 
 @section('content')
-    <!-- begin:breadcrumb -->
-    <div class="breadcrumbs">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <ol class="breadcrumb">
-                        <li><a href="/our-services">Services</a></li>
-                        <li class="active">Brick Wall Repair
-
-
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end:breadcrumb -->
-
-    <!-- begin:site-main -->
-    <div class="site-main">
-        <div class="content-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="blog-entry-content">
-                            <h1>Trusted Brick Wall Repair Experts in NYC – 30+ Years of Excellence
-
-
-
-                            </h1>
-                            <p>With over 30 years of experience, Falcon Brickworks NYC offers expert brick wall repair services
-                                throughout New York City. We handle everything from cracked or damaged walls to mortar
-                                deterioration, restoring both the strength and appearance of residential and commercial
-                                brick structures. Our team ensures repairs are seamless, durable, and in keeping with your
-                                building’s original character. Contact us today to schedule a consultation and find out why
-                                NYC property owners rely on us for reliable, high-quality brick wall repairs.
-
-
-                            </p>
-                            <a href="tel:+16466533986" class="btn btn-warning btn-lg">Get Free Estimate Now</a>
-
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <a   class="blog-entry-thumbnail">
-                            <img src="{{ asset('assets') }}/img/services/steptodown.com254736_5_5_11zon.webp" alt="Brick Wall Repair"
-                                class="img-responsive">
-                        </a>
-                    </div>
-                </div>
-                <hr style="margin-top: 60px;border-top-color: #000000;">
-                <div class="row ">
-                    <div class="col-md-12">
-                        <h3 class="">Contact Us Today For Top Rated Services</h3>
-                        @if (session('success'))
-                            <div class="alert alert-success mt-3" role="alert">
-                                {{ session('success') }}</div>
-                        @elseif(session('error'))
-                            <div class="alert alert-danger mt-3" role="alert">{{ session('error') }}
-                            </div>
-                        @endif
-
-                        <p>Ready to get started? <b>Contact us today</b> to schedule a consultation. We’ll walk you through
-                            the process, share examples of our completed work, and answer any questions you have. At Brick
-                            Repair NYC, we’re here to deliver <b>top-tier results</b> and a <b>seamless customer
-                                experience</b>—every time.</p>
-
-                        @include('components.contact-form')
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!-- end:site-main -->
+    @include('components.service-detail', ['service' => $service])
 @endsection

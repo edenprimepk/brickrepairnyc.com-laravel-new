@@ -1,9 +1,12 @@
 @extends('components.master-layout')
+
 @section('meta-tags')
     <title>Expert Brick Solutions in NYC | Falcon Brickworks NYC</title>
     <meta name="description"
         content="Trust Falcon Brickworks NYC for top-notch brick repair and replacement services in New York City. Contact us today for a free estimate!">
+
 @endsection
+
 @section('og-tags')
     <!-- Open Graph -->
     <meta property="og:locale" content="en_US" />
@@ -27,1303 +30,454 @@
     <meta name="twitter:image:alt" content="Expert brick repair services in NYC" />
 @endsection
 
+@php
+
+    $site = config('site');
+
+@endphp
 @section('content')
-    <section class="hero-section">
-        <div class="overlay"></div>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-sm-5 col-md-6 mt-5 text-white">
-                    <div class="header-caption">
-                        <h1 class="caption-title" style="font-weight: bold">Brick Restoration with NYC's Finest Brick Repair
-                            Team.</h1>
-                        <p>
-                            At Falcon Brickworks NYC, we take pride in being your go-to experts for all your brickwork
-                            needs.
-                            With 30 years of experience and a high level of skills, our team of professional
-                            experts is dedicated to providing exceptional brick repair, replacement, and
-                            maintenance services across New York City.
-                        </p>
+    {{-- ============================ HERO ============================ --}}
+    <section class="relative overflow-hidden bg-ink-950">
+        <div class="absolute inset-0" aria-hidden="true">
+            @include('components.backdrop', ['src' => 'image-1.jpg', 'opacity' => '0.4', 'preload' => true])
+            <div class="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/92 to-ink-900/70"></div>
+            <div class="absolute inset-0 bg-brick-course opacity-30"></div>
+        </div>
+
+        <div
+            class="container relative grid items-center gap-12 py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,460px)] lg:gap-16 lg:py-20">
+
+            <div class="min-w-0 animate-fade-up">
+                <p class="eyebrow-light">
+                    <span class="h-px w-6 bg-amber-400"></span>
+                    Licensed &middot; Bonded &middot; Insured &middot; NYC DOB registered
+                </p>
+
+                <h1 class="mt-5 !text-white text-shadow-hero">
+                    Brick restoration by
+                    <span class="relative whitespace-nowrap text-amber-400">
+                        New York's
+                        <svg class="absolute -bottom-1 left-0 h-2.5 w-full text-clay-600" viewBox="0 0 200 10"
+                            preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 7 Q50 1 100 6 T200 4" stroke="currentColor" stroke-width="3" fill="none"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    finest masonry crew.
+                </h1>
+
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-[17px]">
+                    For thirty years we have repointed, rebuilt and restored brick all over New York City, from
+                    Bronx walk-ups to Brooklyn brownstones. Free estimate, a fixed price in writing, and a crew that
+                    cleans up before it leaves.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="{{ $site['phone_href'] }}" class="btn-primary">
+                        @include('components.icon', ['name' => 'phone', 'class' => 'h-4 w-4'])
+                        Call {{ $site['phone'] }}
+                    </a>
+                    <a href="#services" class="btn-ghost-light">
+                        See our services
+                        @include('components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
+                    </a>
+                </div>
+
+                <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-7">
+                    @foreach ($site['credentials'] as $credential)
+                        <li class="flex items-center gap-2 text-sm text-white/65" title="{{ $credential['name'] }}">
+                            @include('components.icon', [
+                                'name' => 'check',
+                                'class' => 'h-4 w-4 text-amber-400',
+                            ])
+                            {{ $credential['abbr'] }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Quote card --}}
+            <div
+                class="min-w-0 animate-fade-up anim-delay-2 rounded-2xl border border-white/15 bg-ink-800/95 p-6 shadow-lift sm:p-8 lg:border-white/12 lg:bg-ink-900/70 lg:backdrop-blur-md">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500 text-ink-950">
+                        @include('components.icon', ['name' => 'sparkle', 'class' => 'h-5 w-5'])
+                    </span>
+                    <div>
+                        <h2 class="font-display text-xl font-bold !text-white">Get a free estimate</h2>
+                        <p class="text-sm text-white/55">We reply the same working day.</p>
                     </div>
                 </div>
-                <div class="col-sm-5 col-md-6 " id="custom-form">
-                    @if (session('success'))
-                        <div class="alert alert-success mt-3" role="alert">
-                            {{ session('success') }}</div>
-                    @elseif(session('error'))
-                        <div class="alert alert-danger mt-3" role="alert">{{ session('error') }}
-                        </div>
-                    @endif
-                    <form id="contact-form" method="post" action="{{ route('contact.submit') }}" class="contact-form"
-                        data-np-ajax="false">
-                        @csrf
-                        <div class="form-group">
-                            <input type="text" name="first_name" class="form-control form-bordered" id="first_name"
-                                required value="{{ old('first_name') }}" placeholder="Enter your first name">
-                            @error('first_name')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
 
-                        <div class="form-group">
-                            <input type="text" name="last_name" class="form-control form-bordered" id="last_name"
-                                required value="{{ old('last_name') }}" placeholder="Enter your last name">
-                            <input type="hidden" name="redirect_url" value="{{ url()->current() }}">
-
-                            @error('last_name')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-
-                        </div>
-
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <input type="email" name="email" class="form-control form-bordered" id="email"
-                                        required value="{{ old('email') }}" placeholder="Enter your email address">
-                                    @error('email')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <input type="tel" name="phone" class="form-control form-bordered" id="phone"
-                                        required value="{{ old('phone') }}" placeholder="Enter your phone number">
-                                    @error('phone')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="hidden" value="contact_home" name="contact_home">
-                            <input type="text" name="zip" class="form-control form-bordered" id="zip" required
-                                value="{{ old('zip') }}" placeholder="Enter your ZIP code">
-                            @error('zip')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" name="service" class="form-control form-bordered" id="service"
-                                required value="{{ old('service') }}" placeholder="What service do you need?">
-                            @error('service')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <textarea name="message" class="form-control form-bordered" rows="6" id="message" required
-                                placeholder="Type your message here">{{ old('message') }}</textarea>
-                            @error('message')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <div class="checkbox">
-                                <label style="color: white;">
-                                    <input type="checkbox" name="agree" required {{ old('agree') ? 'checked' : '' }}>
-                                    I accept the <a href="/terms-of-use" target="_blank">Terms of use</a>
-                                </label>
-                            </div>
-                            @error('agree')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <button type="submit" class="btn btn-md"
-                            style="background-color: #ffc107; color: white;">Submit</button>
-                    </form>
+                <div class="mt-6">
+                    @include('components.contact-form', [
+                        'variant' => 'dark',
+                        'source' => 'contact_home',
+                        'submitLabel' => 'Send my request',
+                    ])
                 </div>
             </div>
         </div>
     </section>
 
-    <div id="additional-info" class="additional-info block-section bg-grey padd-20-top padd-40-btm">
+    {{-- ============================ STATS ============================ --}}
+    @include('components.trust-bar')
+
+    {{-- ============================ SERVICES ============================ --}}
+    <section id="services" class="section">
         <div class="container">
-            <div class="row marg-40-btm">
-                <div class="col-md-4 col-sm-6">
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <i class="fa fa-phone"></i>
-                        </div>
-                        <span class="contact-item-title">Phone:</span>
-                        <div class="contact-item-info"><a class="contact-item-title" href="tel:+16466533986">+1 (646)
-                                653-3986</a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <i class="fa fa-envelope-o"></i>
-                        </div>
-                        <span class="contact-item-title">Email address:</span>
-                        <div class="contact-item-info"><a class="contact-item-title"
-                                href="mailto:info@brickrepairnyc.com">info@brickrepairnyc.com</a></div>
-                    </div>
-                </div>
+            @include('components.section-heading', [
+                'eyebrow' => 'Our range of services',
+                'title' => 'The repairs a New York facade usually needs',
+                'body' =>
+                    'Brick lasts for generations, but not on its own. These are the ten repairs our crews run most weeks, on buildings all over the city.',
+            ])
 
-                <div class="col-md-4 col-sm-6">
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <i class="fa fa-map-marker"></i>
-                        </div>
-                        <span class="contact-item-title">Office address:</span>
-                        <div class="contact-item-info"><a class="contact-item-title">3467 Steenwick Ave, Bronx, NY
-                                10475</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (array_values($site['services']) as $index => $service)
+                    @include('components.service-card', ['service' => $service, 'index' => $index])
+                @endforeach
 
-        <div id="service" class="service content-section bg-white">
-            <div class="container">
-                <div class="row">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="text-center">
-                                <h2>Our Range Of Services</h2>
-                                <p>Brick structures offer a timeless charm and durability that can last for
-                                    generations.
-                                    However, over the years, they may require maintenance and repair to remain
-                                    structurally
-                                    sound and visually appealing. Below is an overview of the key services related
-                                    to brick
-                                    repair, replacement, and maintenance that our professional contractors provide.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="entry-content">
-                                        <div class="row">
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/a-mason-applies-cement-to-a-brick-to-build-a-wall-2025-01-08-09-24-38-utc_1_1_11zon.webp"
-                                                            alt="Construction Consultant" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-pointing"
-                                                                rel="bookmark">Brick
-                                                                Pointing
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Cracked or eroded mortar joints can allow water to seep
-                                                            in,
-                                                            threatening your home’s structure. Our brick mortar
-                                                            repair NYC
-                                                            service reinforces your walls and prevents costly water
-                                                            damage,
-                                                            helping your facade stand strong for decades.</p>
-                                                        <p><a href="/brick-pointing"
-                                                                class="read-more btn btn-warning">Read
-                                                                more +</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-15-23-47-utc_10_11zon.webp"
-                                                            alt="Construction Consultant" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/tuckpointing"
-                                                                rel="bookmark">Tuckpointing
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>If your brickwork looks faded or uneven, it's time for a
-                                                            visual
-                                                            upgrade. Our expert services for brick facade repair in
-                                                            NYC include
-                                                            detailed tuckpointing that restores the original charm
-                                                            of your home
-                                                            while strengthening the wall against weather damage.</p>
-                                                        <p><a href="/tuckpointing" class="read-more btn btn-warning">Read
-                                                                more
-                                                                +</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/warming-the-walls-of-the-house-to-the-cold-constr-2025-01-09-01-07-59-utc_9_11zon.webp"
-                                                            alt="metal roofting" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/spot-pointing"
-                                                                rel="bookmark">Spot
-                                                                Pointing
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Why replace an entire wall when only a few joints are
-                                                            damaged? Our
-                                                            targeted brick masonry repair in NYC focuses on small,
-                                                            deteriorated
-                                                            areas while offering affordable protection without
-                                                            compromising the
-                                                            integrity of your structure.</p>
-                                                        <p><a href="/spot-pointing" class="read-more btn btn-warning">Read
-                                                                more +</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/industrial-worker-using-an-grinder-for-cutting-and-2024-09-22-23-56-31-utc_3_3_11zon.webp"
-                                                            alt="General Contracting" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-grinding"
-                                                                rel="bookmark">Brick
-                                                                Grinding
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Before applying new mortar, it’s crucial to remove the
-                                                            old, damaged
-                                                            joints. Our precision grinding process ensures the best
-                                                            adhesion for
-                                                            any brick repair in NYC, while extending the life and
-                                                            durability of
-                                                            your masonry.</p>
-                                                        <p><a href="/brick-grinding"
-                                                                class="read-more btn btn-warning">Read
-                                                                more +</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/bricklayer-puts-bricks-to-make-a-wall-2024-10-18-08-17-59-utc_2_2_11zon.webp"
-                                                            alt="Construction Management" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-repair-replacement"
-                                                                rel="bookmark">Brick Repair
-                                                                & Replacement
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Loose or cracked bricks not only look bad but also
-                                                            threaten your
-                                                            home’s stability. As a trusted brick repair contractor
-                                                            in NYC, we
-                                                            expertly replace damaged bricks with exact matches.</p>
-                                                        <p><a href="/brick-repair-replacement"
-                                                                class="read-more btn btn-warning">Read more +</a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/steptodown.com326603_6_11zon.webp"
-                                                            alt="House Renovation" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/stoop-porch-repair"
-                                                                rel="bookmark">Stoop &
-                                                                Porch Repair
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Cracked or sunken steps are more than an eyesore; they’re
-                                                            a hazard.
-                                                            Our brick repair pros professionally restore safety and
-                                                            beauty to
-                                                            your stoop or porch, improving both access and curb
-                                                            appeal.</p>
-                                                        <p><a href="/stoop-porch-repair"
-                                                                class="read-more btn btn-warning">Read more +</a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/brick steps repair.webp"
-                                                            alt="Design and Build" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-steps-repair"
-                                                                rel="bookmark">Brick Steps
-                                                                Repair
-
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Don’t let worn steps create risk or reduce your
-                                                            property’s value. Our
-                                                            brick steps repair services include rebuilding damaged
-                                                            treads,
-                                                            risers, and landings with precision while bringing
-                                                            beauty and safety
-                                                            back to your front entrance.</p>
-                                                        <p><a href="/brick-steps-repair"
-                                                                class="read-more btn btn-warning ">Read more +</a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/brick parapet.webp"
-                                                            alt="Design and Build" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-parapet-restoration"
-                                                                rel="bookmark">Brick
-                                                                Parapet Restoration
-
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Parapet walls play a vital role in protecting your roof
-                                                            and facade
-                                                            from water damage. Our certified team offers premium
-                                                            brick
-                                                            installation and repair solutions to restore or rebuild
-                                                            parapets to
-                                                            prevent leaks and maintain structural integrity.</p>
-                                                        <p><a href="/brick-parapet-restoration"
-                                                                class="read-more btn btn-warning ">Read more +</a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-4">
-                                                <div class="blog-entry">
-                                                    <a class="blog-entry-thumbnail">
-                                                        <img src="{{ asset('assets') }}/img/services/steptodown.com254736_5_5_11zon.webp"
-                                                            alt="Design and Build" class="img-responsive">
-                                                    </a>
-                                                    <div class="blog-entry-header">
-                                                        <h2 class="entry-title"><a href="/brick-wall-repair"
-                                                                rel="bookmark">Brick Wall
-                                                                Repair
-
-                                                            </a></h2>
-                                                    </div>
-                                                    <div class="blog-entry-content">
-                                                        <p>Bulging, cracked, or leaning brick walls require
-                                                            immediate attention.
-                                                            We provide expert brick wall repair to stabilize the
-                                                            structure,
-                                                            improve drainage, and extend the life of your exterior,
-                                                            all backed
-                                                            by years of experience in brick repair in NYC.</p>
-                                                        <p><a href="/brick-wall-repair"
-                                                                class="read-more btn btn-warning ">Read more +</a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row">
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="work" class="work content-section bg-grey">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="text-center">
-                            <h2>Our Works</h2>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-12">
-                        {{-- <ul class="work-filter">
-                            <li class="active" data-filter="*"><a >All works</a></li>
-                            <li data-filter=".buildings"><a href="#buildings">Brick Pointing</a></li>
-                            <li data-filter=".interior-design"><a href="#interior-design">Chimmney Repairs</a>
-                            </li>
-                            <li data-filter=".isolation"><a href="#isolation">Brick Wall Repair</a></li>
-                            <li data-filter=".house-renovation"><a href="#house-renovation">Brick Steps Repair</a>
-                            </li>
-                        </ul> --}}
-
-                        <ul class="work-grid">
-                            <li class="work-item buildings">
-                                <a href="{{ asset('assets') }}/img/blog-1.jpg" title="Brick Pointing"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img src="{{ asset('assets') }}/img/blog-1.jpg" alt="Brick Pointing">
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="work-item interior-design">
-                                <a href="{{ asset('assets') }}/img/blog-2.jpg" title="Brick Pointing NYC"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img src="{{ asset('assets') }}/img/blog-2.jpg" alt="Brick Pointing NYC">
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="work-item buildings">
-                                <a href="{{ asset('assets') }}/img/blog-3.jpg" title="Brick Work NYC"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img src="{{ asset('assets') }}/img/blog-3.jpg" alt="Brick Work NYC">
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="work-item isolation house-renovation">
-                                <a href="{{ asset('assets') }}/img/blog-4.jpg" title="Brick Wall Repair"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img src="{{ asset('assets') }}/img/blog-4.jpg" alt="Brick Wall Repair">
-                                    </div>
-
-                                </a>
-                            </li>
-                            <li class="work-item interior-design house-renovation">
-                                <a href="{{ asset('assets') }}/img/newimg1.jpg" title="Brick Repair NYC"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img style="height:214px; width:100%" src="{{ asset('assets') }}/img/newimg1.jpg"
-                                            alt="Brick Repair NYC">
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="work-item design photography">
-                                <a href="{{ asset('assets') }}/img/who-we-are.jpg" title="brick Replace"
-                                    class="image-lightbox">
-                                    <div class="work-item-image">
-                                        <img src="{{ asset('assets') }}/img/who-we-are.jpg" alt="brick Replace">
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="cta" class="cta block-section padd-40-top padd-40-btm bg-dark text-center">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-12">
-                        <h2 class="text-white">Contact Us Today</h2>
-                        <p class="text-white">
-                            In a city where brickwork is an integral part of the architectural landscape, trust
-                            Brick Repair in
-                            NYC to be your partner in maintaining and enhancing the beauty and strength of your
-                            brick
-                            structures. With our certifications, expertise, and dedication to quality, we are
-                            committed to
-                            exceeding your expectations in every project we undertake.
+                {{-- Closing tile --}}
+                <div data-reveal data-reveal-delay="1"
+                    class="flex flex-col gap-6 rounded-xl border border-dashed border-clay-500/40 bg-clay-100/50 p-7 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+                    <div class="max-w-xl">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-clay-600 text-white">
+                            @include('components.icon', ['name' => 'building', 'class' => 'h-5 w-5'])
+                        </span>
+                        <h3 class="mt-5 text-lg">Something else on the wall?</h3>
+                        <p class="mt-3 text-[15px] leading-relaxed text-ink-600">
+                            Lintels, waterproofing, sidewalk sheds, a violation from a facade inspection. If it is
+                            masonry, tell us what you are looking at and we will say straight away whether it is our
+                            kind of job.
                         </p>
-                        <a href="/#custom-form" class="button">Fill The Form</a>
-                        <a href="tel:+16466533986" class="button">Get A Free Quote</a>
                     </div>
+                    <a href="/contact-us" class="btn-clay shrink-0">
+                        Ask a mason
+                        @include('components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
+                    </a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div id="about" class="block-section image-block bg-white">
-            <div class="container-fluid container-no-padding">
-                <div class="row row-no-margin">
-                    <div class="image-block-item col-md-6 col-sm-5 col-xs-12">
-                        <div class="image-block-item-background"
-                            style="background-image: url('{{ asset('assets') }}/img/who-we-are.jpg');">
-                        </div>
-                    </div>
+    {{-- ============================ PROCESS ============================ --}}
+    <section class="border-y border-stoneish-200 bg-white">
+        <div class="container section">
+            <div class="grid gap-14 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
+                <div>
+                    @include('components.section-heading', [
+                        'eyebrow' => 'How we work',
+                        'title' => 'How a job runs, start to finish',
+                        'body' =>
+                            'Most people call us back because they always knew what was happening next. That counts for as much as the trowel work.',
+                        'align' => 'left',
+                    ])
+                    <a href="#custom-form" class="btn-outline mt-8">
+                        Book a free inspection
+                        @include('components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
+                    </a>
+                </div>
+
+                <ol class="relative space-y-8 border-l border-stoneish-200 pl-8 sm:pl-10">
+                    @foreach ($site['process'] as $index => $step)
+                        <li data-reveal data-reveal-delay="{{ $index + 1 }}" class="relative">
+                            <span
+                                class="absolute -left-[3.05rem] top-0 flex h-9 w-9 items-center justify-center rounded-full border border-stoneish-200 bg-stoneish-50 font-display text-sm font-bold text-clay-600 sm:-left-[3.55rem]">
+                                {{ $index + 1 }}
+                            </span>
+                            <h3 class="text-lg">{{ $step['title'] }}</h3>
+                            <p class="mt-2 text-[15px] leading-relaxed text-ink-600">{{ $step['body'] }}</p>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    {{-- ============================ WORK GALLERY ============================ --}}
+    <section id="work" class="section">
+        <div class="container">
+            @include('components.section-heading', [
+                'eyebrow' => 'Our works',
+                'title' => 'Recent jobs around the city',
+                'body' =>
+                    'Facades, walls, stoops and chimneys we have brought back. Tap a photo to see it full size.',
+            ])
+
+            <div class="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[240px] lg:grid-cols-3">
+                @foreach ($site['gallery'] as $index => $shot)
+                    <button type="button" data-reveal data-reveal-delay="{{ ($index % 4) + 1 }}"
+                        data-lightbox-trigger="{{ asset('assets/img/' . $shot['image']) }}"
+                        data-lightbox-caption="{{ $shot['caption'] }}"
+                        class="group relative overflow-hidden rounded-xl bg-stoneish-200 {{ $index === 0 ? 'lg:col-span-2 lg:row-span-2' : '' }}">
+                        {{-- Decorative: the caption below is the accessible name of the button. --}}
+                        @include('components.picture', [
+                            'src' => $shot['image'],
+                            'alt' => '',
+                            'sizes' => '(max-width: 1023px) calc(50vw - 1.5rem), 380px',
+                            'maxWidth' => 960,
+                            'class' =>
+                                'h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105',
+                            'wrapperClass' => 'block h-full w-full',
+                        ])
+                        <span
+                            class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent opacity-70 transition group-hover:opacity-95"></span>
+                        <span class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-left">
+                            <span class="font-display text-sm font-bold text-white">{{ $shot['caption'] }}</span>
+                            <span
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition group-hover:bg-amber-500 group-hover:text-ink-950">
+                                @include('components.icon', [
+                                    'name' => 'arrow-up-right',
+                                    'class' => 'h-4 w-4',
+                                ])
+                            </span>
+                        </span>
+                    </button>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- ============================ ABOUT / CERTIFICATIONS ============================ --}}
+    <section id="about" class="bg-ink-950">
+        <div class="container grid items-stretch gap-0 lg:grid-cols-2">
+            <div class="relative min-h-[320px] lg:min-h-[560px]">
+                @include('components.picture', [
+                    'src' => 'who-we-are.jpg',
+                    'alt' => 'Falcon Brickworks NYC masons at work',
+                    'sizes' => '(max-width: 1023px) 100vw, 600px',
+                    'maxWidth' => 1280,
+                    'class' => 'h-full w-full rounded-xl object-cover lg:rounded-r-none',
+                    'wrapperClass' => 'absolute inset-0 block',
+                ])
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-t from-ink-950/70 to-transparent lg:rounded-r-none">
+                </div>
+                <div
+                    class="absolute bottom-6 left-6 rounded-xl border border-white/15 bg-ink-950/80 px-5 py-4 backdrop-blur">
+                    <p class="font-display text-3xl font-extrabold text-amber-400">{{ $site['years'] }}</p>
+                    <p class="text-sm text-white/70">years on New York masonry</p>
                 </div>
             </div>
-            <div class="container clear">
-                <div class="row">
-                    <div
-                        class="col-md-5 col-md-offset-7 col-sm-6 col-sm-offset-6 col-xs-10 col-xs-offset-1 padd-80-top padd-60-btm">
-                        <div class="text-center">
-                            <h2>Our Certified Expertise</h2>
+
+            <div class="flex flex-col justify-center py-14 lg:py-20 lg:pl-16">
+                @include('components.section-heading', [
+                    'eyebrow' => 'Registrations',
+                    'title' => 'Registered, licensed and insured',
+                    'body' =>
+                        'These are the registrations we hold. They are what lets us pull permits, work on a city sidewalk and put a crew on your building legally.',
+                    'align' => 'left',
+                    'tone' => 'light',
+                ])
+
+                <ul class="mt-9 space-y-4">
+                    @foreach ($site['credentials'] as $index => $credential)
+                        <li data-reveal data-reveal-delay="{{ $index + 1 }}"
+                            class="flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                            <span
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
+                                @include('components.icon', ['name' => 'shield', 'class' => 'h-5 w-5'])
+                            </span>
+                            <div>
+                                <p class="font-display font-bold text-white">{{ $credential['abbr'] }}</p>
+                                @if ($credential['name'] !== $credential['abbr'])
+                                    <p class="mt-0.5 text-sm text-white/60">{{ $credential['name'] }}</p>
+                                @endif
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {{-- ============================ WHY CHOOSE US ============================ --}}
+    <section id="why" class="section bg-stoneish-100">
+        <div class="container">
+            @include('components.section-heading', [
+                'eyebrow' => 'Why choose us',
+                'title' => 'Why people call us back',
+            ])
+
+            <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($site['why'] as $index => $reason)
+                    <article data-reveal data-reveal-delay="{{ $index + 1 }}"
+                        class="cv-card group relative overflow-hidden rounded-xl border border-stoneish-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                        <div class="relative">
+                            <div class="aspect-[4/3] overflow-hidden bg-stoneish-200">
+                                @include('components.picture', [
+                                    'src' => $reason['image'],
+                                    'alt' => $reason['title'],
+                                    'sizes' => '(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 2rem), 280px',
+                                    'maxWidth' => 640,
+                                    'class' =>
+                                        'h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105',
+                                    'wrapperClass' => 'block h-full w-full',
+                                ])
+                            </div>
+                            <span
+                                class="absolute -bottom-5 left-5 flex h-11 w-11 items-center justify-center rounded-lg bg-clay-600 font-display text-lg font-extrabold text-white shadow-card">
+                                {{ $index + 1 }}
+                            </span>
                         </div>
-                        <p>One of the cornerstones of our success is our commitment to excellence and our team of
-                            certified
-                            professionals. Let's take a closer look at our certifications and what they mean for
-                            you.</p>
-                        <ul>
-                            <li><b>NYC Department of Transportation (NYC DOT)</b></li>
-                            <li><b>NYC Department of Buildings (NYC DOB)
-                                </b></li>
-                            <li><b>Occupational Safety and Health Administration (OSHA)</b></li>
-                            <li><b>NYC Public Affairs
-                                </b></li>
-                        </ul>
+                        <div class="p-6 pt-9">
+                            <h3 class="text-lg">{{ $reason['title'] }}</h3>
+                            <p class="mt-2.5 text-[15px] leading-relaxed text-ink-600">{{ $reason['body'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- ============================ TESTIMONIALS ============================ --}}
+    <section id="testimonial" class="section bg-white">
+        <div class="container grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+            <div class="relative">
+                @include('components.picture', [
+                    'src' => 'testimonials.jpg',
+                    'alt' => 'Completed brick facade restoration',
+                    'sizes' => '(max-width: 1023px) calc(100vw - 2.5rem), 560px',
+                    'maxWidth' => 1280,
+                    'class' => 'aspect-[4/3] w-full rounded-2xl object-cover shadow-lift',
+                    'wrapperClass' => 'block',
+                ])
+                <div
+                    class="absolute -bottom-6 -right-2 hidden rounded-xl border border-stoneish-200 bg-white p-5 shadow-lift sm:block lg:-right-6">
+                    <div class="flex items-center gap-1 text-amber-500">
+                        @for ($i = 0; $i < 5; $i++)
+                            @include('components.icon', [
+                                'name' => 'star',
+                                'class' => 'h-4 w-4 fill-current stroke-0',
+                            ])
+                        @endfor
                     </div>
+                    <p class="mt-2 font-display text-sm font-bold text-ink-950">Reviewed by owners in all five boroughs</p>
+                </div>
+            </div>
+
+            <div data-slider>
+                @include('components.section-heading', [
+                    'eyebrow' => 'Reviews',
+                    'title' => 'What our customers say',
+                    'align' => 'left',
+                ])
+
+                <div class="relative mt-9 min-h-[300px] sm:min-h-[260px]">
+                    @foreach ($site['testimonials'] as $index => $testimonial)
+                        <figure data-slide
+                            class="absolute inset-0 translate-y-3 opacity-0 transition duration-500 ease-out"
+                            aria-hidden="true">
+                            <span class="text-clay-500/25">
+                                @include('components.icon', [
+                                    'name' => 'quote',
+                                    'class' => 'h-9 w-9 fill-current stroke-0',
+                                ])
+                            </span>
+                            <blockquote class="mt-4 text-[17px] leading-relaxed text-ink-700 sm:text-lg">
+                                {{ $testimonial['quote'] }}
+                            </blockquote>
+                            <figcaption class="mt-5 flex items-center gap-3">
+                                <span
+                                    class="flex h-10 w-10 items-center justify-center rounded-full bg-ink-950 font-display text-sm font-bold text-amber-400">
+                                    {{ Str::substr($testimonial['name'], 0, 1) }}
+                                </span>
+                                <span>
+                                    <span
+                                        class="block font-display font-bold text-ink-950">{{ $testimonial['name'] }}</span>
+                                    <span class="block text-sm text-ink-500">{{ $testimonial['location'] }}</span>
+                                </span>
+                            </figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+
+                <div class="mt-6 flex items-center" role="group" aria-label="Choose a testimonial">
+                    @foreach ($site['testimonials'] as $index => $testimonial)
+                        <button type="button" data-slide-to="{{ $index }}" aria-current="false"
+                            class="flex h-11 w-7 items-center justify-center"
+                            aria-label="Show testimonial {{ $index + 1 }}">
+                            <span data-slide-dot
+                                class="h-2.5 w-2.5 rounded-full bg-ink-950/20 transition-all duration-300"></span>
+                        </button>
+                    @endforeach
+
+                    <span class="ml-auto flex gap-2 pl-3">
+                        <button type="button" data-slide-step="-1"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-stoneish-300 text-ink-700 transition hover:border-ink-950 hover:bg-ink-950 hover:text-white"
+                            aria-label="Previous testimonial">
+                            @include('components.icon', [
+                                'name' => 'chevron-right',
+                                'class' => 'h-4 w-4 rotate-180',
+                            ])
+                        </button>
+                        <button type="button" data-slide-step="1"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-stoneish-300 text-ink-700 transition hover:border-ink-950 hover:bg-ink-950 hover:text-white"
+                            aria-label="Next testimonial">
+                            @include('components.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4'])
+                        </button>
+                    </span>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div id="why" class="why content-section bg-grey">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="text-center">
-                            <h2>Why Choose Falcon Brickworks NYC?</h2>
-                        </div>
-                    </div>
+    {{-- ============================ FAQ ============================ --}}
+    <section id="faq" class="section bg-stoneish-100">
+        <div class="container grid gap-12 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
+            <div>
+                @include('components.section-heading', [
+                    'eyebrow' => 'FAQs',
+                    'title' => 'Questions we get asked a lot',
+                    'body' => 'These come up on almost every first visit.',
+                    'align' => 'left',
+                ])
+                <div class="mt-8 rounded-xl border border-stoneish-200 bg-white p-6">
+                    <p class="font-display font-bold text-ink-950">Still not sure what you are looking at?</p>
+                    <p class="mt-2 text-[15px] leading-relaxed text-ink-600">Send us a photo of the wall and we will
+                        tell you what is going on with it.</p>
+                    <a href="{{ $site['phone_href'] }}" class="btn-dark mt-5 w-full">
+                        @include('components.icon', ['name' => 'phone', 'class' => 'h-4 w-4'])
+                        {{ $site['phone'] }}
+                    </a>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="process-item highlight text-center">
-                            <img src="{{ asset('assets') }}/img/choose-1.jpg" class="img-responsive">
-                            <div class="process-item-content">
-                                <span class="process-item-number">1</span>
-                                <h3 class="process-item-title">Expertise </h3>
-                                <p>Our team consists of experienced masons who specialize in brickwork. We
-                                    understand the
-                                    intricate details involved and have the skills needed to achieve outstanding
-                                    results.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+            </div>
 
-                    <div class="col-md-3 col-sm-6">
-                        <div class="process-item highlight text-center">
-                            <img src="{{ asset('assets') }}/img/choose-3.jpg" class="img-responsive">
-                            <div class="process-item-content">
-                                <span class="process-item-number">2</span>
-                                <h3 class="process-item-title">Quality Materials
-                                </h3>
-                                <p>We use only the highest quality bricks and mortar to ensure our repairs and
-                                    replacements are
-                                    not only visually appealing but also built to last.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="col-md-3 col-sm-6">
-                        <div class="process-item highlight text-center">
-                            <img src="{{ asset('assets') }}/img/choose-2.jpg" class="img-responsive">
-                            <div class="process-item-content">
-                                <span class="process-item-number">3</span>
-                                <h3 class="process-item-title">Custom Solutions
-                                </h3>
-                                <p>Every project is unique, and we tailor our services to meet your specific needs.
-                                    Whether it's
-                                    a minor repair or a large-scale restoration, we've got you covered.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3 col-sm-6">
-                        <div class="process-item highlight text-center">
-                            <img src="{{ asset('assets') }}/img/choose-4.jpg" class="img-responsive">
-                            <div class="process-item-content">
-                                <span class="process-item-number">4</span>
-                                <h3 class="process-item-title">Transparency</h3>
-                                <p>We believe in open and honest communication with our clients. You will always
-                                    know what to
-                                    expect from us in terms of timelines, costs, and project progress.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div data-reveal>
+                @include('components.faq-accordion')
             </div>
         </div>
+    </section>
 
-        <div id="testimonial" class="block-section image-block bg-light">
-            <div class="container-fluid container-no-padding">
-                <div class="row row-no-margin">
-                    <div class="image-block-item col-md-6 col-md-offset-6 col-sm-5 col-xs-12">
-                        <div class="image-block-item-background"
-                            style="background-image: url('{{ asset('assets') }}/img/testimonials.jpg');"></div>
-                    </div>
-                </div>
-            </div>
+    {{-- ============================ CTA ============================ --}}
+    @include('components.cta-band', [
+        'title' => 'Call us about your brickwork',
+        'body' =>
+            'Brick is most of what you see walking around New York, and it only stays standing if somebody looks after it. If yours needs work, we would like to be the ones who do it.',
+    ])
 
-            <div class="container clear padd-60-bottom">
-                <div class="row">
-                    <div class="col-md-5 col-md-offset-0 col-sm-7 col-sm-offset-5 padd-60-top padd-100-btm">
-                        <div class="text-center marg-20-btm">
-                            <h2>What People Says</h2>
-                        </div>
-                        <div class="carousel slide testimony-dark" id="testimony" data-ride="carousel">
-                            <ol class="carousel-indicators">
-                                <li data-target="#testimony" data-slide-to="0" class="active"></li>
-                                <li data-target="#testimony" data-slide-to="1" class=""></li>
-                                <li data-target="#testimony" data-slide-to="2" class=""></li>
-                                <li data-target="#testimony" data-slide-to="3" class=""></li>
-                            </ol>
-                            <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                    <p>"Falcon Brickworks NYC did an outstanding job on our brownstone facade. The team
-                                        was punctual,
-                                        professional, and kept the area clean throughout the process. They matched
-                                        the old brick
-                                        perfectly—we couldn’t be happier with the result. Highly recommended!"</p>
-                                    <span class="testimony-item-source source-alt"><strong>John
-                                            P.</strong>Brooklyn, NY</span>
-                                </div>
-                                <div class="item">
-                                    <p>"We hired Falcon Brickworks NYC for chimney restoration and pointing work, and
-                                        they exceeded
-                                        expectations. Great communication, fair pricing, and skilled workmanship.
-                                        Our home looks
-                                        great, and they even helped us with filing the necessary permits."</p>
-                                    <span class="testimony-item-source source-alt"><strong>Samantha R.</strong>
-                                        Queens,
-                                        NY</span>
-                                </div>
-                                <div class="item">
-                                    <p>"Very reliable and experienced team. They repaired a damaged brick wall in
-                                        our courtyard
-                                        and finished everything on time. The quality of work is top-notch and
-                                        they’re very
-                                        responsive if you have questions. Would definitely hire them again."</p>
-                                    <span class="testimony-item-source source-alt"><strong>Anthony G</strong>
-                                        Manhattan,
-                                        NY</span>
-                                </div>
-                                <div class="item">
-                                    <p>"After years of patchy repairs from other contractors, Falcon Brickworks NYC
-                                        finally got the
-                                        job done right. Their crew handled our parapet restoration with care and
-                                        precision. The
-                                        difference is night and day. A+ service from start to finish!"</p>
-                                    <span class="testimony-item-source source-alt"><strong>Linda M.</strong> Bronx,
-                                        NY</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- <div class="content-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="entry-content">
-                            <div class="blog-entry">
-                                <div class="blog-entry-content">
-                                    <div class="text-center marg-20-top marg-20-btm">
-                                        <h2>FAQs</h2>
-                                    </div>
-                                    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingOne">
-                                                <h3 class="panel-title">
-                                                    <a role="button" data-toggle="collapse" data-parent="#accordion"
-                                                        href="#collapseOne" aria-expanded="true"
-                                                        aria-controls="collapseOne">
-                                                        What is brick repair, and why is it necessary?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel"
-                                                aria-labelledby="headingOne">
-                                                <div class="panel-body">
-                                                    Brick repair involves fixing damaged or deteriorating bricks to
-                                                    maintain the
-                                                    structural integrity and appearance of a building. It's
-                                                    necessary to prevent
-                                                    further damage and ensure the longevity of the structure.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapseTwo"
-                                                        aria-expanded="false" aria-controls="collapseTwo">
-                                                        How do I identify if my bricks need repair?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Look for signs like cracks, chips, spalling (flaking), loose
-                                                    bricks, or
-                                                    mortar deterioration. These are indicators that your bricks may
-                                                    need repair.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="heading3">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse3" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        What is the importance of brick maintenance?
-
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse3" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="heading3">
-                                                <div class="panel-body">
-                                                    Brick maintenance extends the life of your bricks by preventing
-                                                    issues like
-                                                    water damage, mold growth, and efflorescence. It also keeps your
-                                                    brickwork
-                                                    looking its best.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse4" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        How often should I schedule brick maintenance?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse4" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    The frequency depends on factors like weather exposure and
-                                                    pollution.
-                                                    Generally, a thorough cleaning and sealing every 2 to 3 years is
-                                                    recommended.
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse5" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Can Falcon Brickworks NYC match the color and texture of my
-                                                        existing bricks
-                                                        for replacement?
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse5" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we have a wide range of bricks in various colors and
-                                                    textures to ensure
-                                                    a seamless match with your existing brickwork.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse6" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        What is brick repointing, and when is it necessary?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse6" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Brick repointing involves replacing deteriorating mortar between
-                                                    bricks.
-                                                    It's necessary when the mortar joints show signs of wear, such
-                                                    as cracking
-                                                    or crumbling.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse7" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        What is the cost of brick repair or replacement services?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse7" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    The cost varies depending on the extent of the damage and the
-                                                    size of the
-                                                    project. Contact us for a free estimate tailored to your
-                                                    specific needs.
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse8" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Is Falcon Brickworks NYC insured?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse8" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we carry comprehensive insurance coverage to protect both
-                                                    our team and
-                                                    your property throughout the project.
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse9" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Do you offer emergency brick repair services?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse9" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we understand that emergencies can arise. Contact us, and
-                                                    we will do
-                                                    our best to address urgent brick repair needs promptly.
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse10" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Can you work on historical brick properties?
-
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse10" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we have expertise in historical brick restoration to
-                                                    preserve the
-                                                    original aesthetics and structural integrity of these
-                                                    properties.
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse11" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        How long does brick repair or replacement typically take?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse11" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    The duration varies based on the project's complexity and size.
-                                                    We'll
-                                                    provide you with a timeline during the estimate phase. </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse12" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Do you offer warranties on your brick repair and replacement
-                                                        services?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse12" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we stand by the quality of our work and offer warranties on
-                                                    our
-                                                    services. The specific terms will be discussed during the
-                                                    project
-                                                    consultation. </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse13" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Can brick repair improve the energy efficiency of my home?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse13" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, repairing damaged bricks can help improve insulation, which
-                                                    can enhance
-                                                    energy efficiency and reduce heating and cooling costs. </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse14" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Do you provide free consultations?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse14" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we offer free, no-obligation consultations to assess your
-                                                    project and
-                                                    provide a quote.
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse15" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        What precautions do you take to ensure safety during brick
-                                                        repair?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse15" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    We prioritize safety with our OSHA certification. We take
-                                                    measures to
-                                                    protect our team and your property during our work. </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse16" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Can I choose a specific type of brick for replacement, or
-                                                        will you
-                                                        provide options?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse16" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    You can choose a specific brick type if you have a preference.
-                                                    Otherwise, we
-                                                    can provide options that match your existing bricks. </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse17" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        Is Falcon Brickworks NYC available for commercial properties?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse17" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    Yes, we offer brick repair, replacement, and maintenance
-                                                    services for both
-                                                    residential and commercial properties </div>
-                                            </div>
-                                        </div>
-                                        <div class="panel panel-default">
-                                            <div class="panel-heading" role="tab" id="headingTwo">
-                                                <h3 class="panel-title">
-                                                    <a class="collapsed" role="button" data-toggle="collapse"
-                                                        data-parent="#accordion" href="#collapse18" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                        How do I schedule an appointment with Falcon Brickworks NYC?
-
-                                                    </a>
-                                                </h3>
-                                            </div>
-                                            <div id="collapse18" class="panel-collapse collapse" role="tabpanel"
-                                                aria-labelledby="headingTwo">
-                                                <div class="panel-body">
-                                                    To schedule an appointment or request a consultation, simply
-                                                    contact us
-                                                    through our website or give us a call, and our team will assist
-                                                    you
-                                                    promptly. </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
-
-
-        <div class="content-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-
-                        <div class="text-center marg-20-top marg-20-btm">
-                            <h2>FAQs</h2>
-                        </div>
-
-                        <div class="panel-group" id="accordion">
-
-                            <!-- FAQ 1 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading1">
-                                    <h3 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion" href="#faq1">
-                                            What is brick repair, and why is it necessary?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        Brick repair involves fixing damaged or deteriorating bricks to maintain the
-                                        structural integrity and appearance of a building.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 2 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading2">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq2">
-                                            How do I identify if my bricks need repair?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq2" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Look for signs like cracks, chips, spalling, loose bricks, or mortar deterioration.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 3 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading3">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq3">
-                                            What is the importance of brick maintenance?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq3" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Brick maintenance prevents water damage, mold growth, and efflorescence.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 4 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading4">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq4">
-                                            How often should I schedule brick maintenance?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq4" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Generally, cleaning and sealing every 2 to 3 years is recommended.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 5 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading5">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq5">
-                                            Can Falcon Brickworks NYC match the color and texture?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq5" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Yes, we ensure a seamless match with your existing brickwork.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 6 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading6">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq6">
-                                            What is brick repointing?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq6" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Repointing replaces deteriorating mortar between bricks.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 7 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading7">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq7">
-                                            What is the cost of brick repair?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq7" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Cost depends on project size. Contact us for a free estimate.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 8 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading8">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq8">
-                                            Is Falcon Brickworks NYC insured?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq8" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Yes, we carry comprehensive insurance coverage.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 9 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading9">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq9">
-                                            Do you offer emergency services?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq9" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Yes, we provide emergency brick repair services.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FAQ 10 -->
-                            <div class="panel panel-default">
-                                <div class="panel-heading" id="heading10">
-                                    <h3 class="panel-title">
-                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion"
-                                            href="#faq10">
-                                            Can you work on historical properties?
-                                        </a>
-                                    </h3>
-                                </div>
-                                <div id="faq10" class="panel-collapse collapse">
-                                    <div class="panel-body">
-                                        Yes, we specialize in historical brick restoration.
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
+    {{-- ============================ LIGHTBOX ============================ --}}
+    <div id="lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink-950/95 p-4" role="dialog"
+        aria-modal="true" aria-label="Project photo">
+        <div class="absolute inset-0" data-lightbox-close></div>
+        <button type="button" data-lightbox-close
+            class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-ink-950"
+            aria-label="Close">
+            @include('components.icon', ['name' => 'close', 'class' => 'h-5 w-5'])
+        </button>
+        <button type="button" data-lightbox-step="-1"
+            class="absolute left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-ink-950"
+            aria-label="Previous photo">
+            @include('components.icon', ['name' => 'chevron-right', 'class' => 'h-5 w-5 rotate-180'])
+        </button>
+        <button type="button" data-lightbox-step="1"
+            class="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-ink-950"
+            aria-label="Next photo">
+            @include('components.icon', ['name' => 'chevron-right', 'class' => 'h-5 w-5'])
+        </button>
+        <figure class="relative max-h-full w-full max-w-4xl">
+            <img data-lightbox-image src="" alt="" class="max-h-[80vh] w-full rounded-xl object-contain">
+            <figcaption data-lightbox-caption class="mt-4 text-center font-display text-sm text-white/70"></figcaption>
+        </figure>
     </div>
 @endsection
