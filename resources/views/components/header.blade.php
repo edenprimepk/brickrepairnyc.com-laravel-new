@@ -31,6 +31,13 @@
 @php
     $cssFile = public_path('assets/css/app.css');
     $inlineCss = is_readable($cssFile) ? file_get_contents($cssFile) : null;
+
+    // The stylesheet names its files from the site root (/assets/...). Where the
+    // app is served from a sub-path (/public on the live host) those would 404,
+    // so point them at the same base every other asset URL uses.
+    if ($inlineCss && Asset::url('assets') !== '/assets') {
+        $inlineCss = str_replace('url(/assets/', 'url(' . Asset::url('assets') . '/', $inlineCss);
+    }
 @endphp
 @if ($inlineCss)
     <style>{!! $inlineCss !!}</style>

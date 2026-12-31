@@ -130,7 +130,7 @@
                     @include('components.picture', [
                         'src' => 'image-3.jpg',
                         'alt' => 'Arched window in a restored New York brick facade',
-                        'sizes' => '(max-width: 1023px) 340px, 440px',
+                        'sizes' => '(max-width: 479px) 72vw, (max-width: 1023px) 340px, 440px',
                         'maxWidth' => 960,
                         'class' => 'h-full w-full object-cover',
                         'wrapperClass' => 'block h-full w-full',

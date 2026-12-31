@@ -17,23 +17,23 @@ use App\Http\Controllers\ContactController;
 */
 
 
-Route::get('/uploads/{path}', function ($path) {
+/*
+| Files, not pages: no session, no cookies. A response that sets a cookie is
+| treated as private, so without this the CDN and browsers would not cache them.
+*/
+$stateless = [
+    \App\Http\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \App\Http\Middleware\VerifyCsrfToken::class,
+];
 
-    $imageUrl = 'https://https://blog.edenprime.net/public/uploads/' . $path;
-
-    $image = @file_get_contents($imageUrl);
-
-    if ($image === false) {
-        abort(404);
-    }
-
-    return response($image)
-        ->header('Content-Type', 'image/png')
-        ->header('Cache-Control', 'public, max-age=31536000');
-})->where('path', '.*');
-
-
-
+// Images used by blog posts, fetched once from the admin panel's host and kept.
+Route::get('/uploads/{path}', [BlogImageController::class, 'show'])
+    ->where('path', '.*')
+    ->withoutMiddleware($stateless)
+    ->name('uploads');
 
 Route::group(['as' => 'frontend.'], function () {
 
@@ -60,4 +60,6 @@ Route::post('/contact-us', [ContactController::class, 'contact'])->name('contact
 
 // Built on each request from the routes above and the blog table: a page added to
 // the `frontend.` group, or a new blog post, is listed without touching anything.
-Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('sitemap.xml', [SitemapController::class, 'index'])
+    ->withoutMiddleware($stateless)
+    ->name('sitemap');

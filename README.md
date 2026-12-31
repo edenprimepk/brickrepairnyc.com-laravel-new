@@ -80,6 +80,15 @@ Tailwind classes or JS**, or the new classes will not exist in the stylesheet.
   (`content-visibility: auto`), so the browser skips style, layout and paint for them until
   they approach the viewport. Applied per card, not per section, so `contain-intrinsic-size`
   stays close to the real height and the scrollbar does not jump.
+- **Sub-path hosting.** The live host serves the app under `/public`, so every asset URL goes
+  through `App\Support\Asset`. The inlined stylesheet names its fonts as `/assets/fonts/...`;
+  `components/header.blade.php` rewrites those to the same base, otherwise the fonts 404 there
+  and the page falls back to a system face.
+- **Blog images.** Posts reference `/uploads/...`, which lives on the admin panel's host
+  (`blog_uploads` in `config/site.php`). `BlogImageController` fetches an image once, keeps a
+  copy in `storage/app/blog-images` and answers every later request from the copy with a
+  one-year cache lifetime and `304` support. That route and `/sitemap.xml` skip the session
+  and cookie middleware, so their responses stay cacheable.
 - **Delivery.** `public/.htaccess` adds gzip/brotli, long immutable cache headers for
   `css`/`js`/`woff2`, six months for images, and `nosniff` / `Referrer-Policy` /
   `X-Frame-Options`.

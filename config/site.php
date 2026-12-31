@@ -18,6 +18,11 @@ return [
     'tagline' => 'Brick Repair & Masonry Restoration',
     'url' => 'https://www.brickrepairnyc.com',
 
+    // Where the admin panel keeps the images that blog posts use. A post's
+    // /uploads/... image is fetched from here once and then served from a
+    // local copy (BlogImageController).
+    'blog_uploads' => 'https://blog.edenprime.net/public/uploads',
+
     'phone' => '(646) 653-3986',
     'phone_href' => 'tel:+16466533986',
     'phone_e164' => '+1-646-653-3986',

@@ -66,12 +66,15 @@ module.exports = {
                 'bond-light': bond('%23FFFFFF'),
             },
             keyframes: {
+                // Movement only, no fade: the hero headline is the largest paint
+                // on most pages, and text that starts at opacity 0 is not counted
+                // (or seen) until the animation has run.
                 'fade-up': {
-                    '0%': { opacity: '0', transform: 'translateY(14px)' },
-                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                    '0%': { transform: 'translateY(12px)' },
+                    '100%': { transform: 'translateY(0)' },
                 },
             },
-            animation: { 'fade-up': 'fade-up .7s cubic-bezier(.22,.61,.36,1) both' },
+            animation: { 'fade-up': 'fade-up .5s cubic-bezier(.22,.61,.36,1) both' },
         },
     },
     plugins: [],
