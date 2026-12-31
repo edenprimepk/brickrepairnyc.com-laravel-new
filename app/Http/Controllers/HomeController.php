@@ -14,6 +14,14 @@ class HomeController extends Controller
     {
         return view('contact-us');
     }
+    public function aboutUs()
+    {
+        return view('about-us');
+    }
+    public function caseStudies()
+    {
+        return view('case-studies');
+    }
     public function ourServices()
     {
         return view('ourServices.our-services');

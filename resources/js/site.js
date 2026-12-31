@@ -59,7 +59,7 @@
 
     if (header) {
         const setElevation = () => {
-            header.classList.toggle('shadow-card', window.scrollY > 8);
+            header.classList.toggle('is-stuck', window.scrollY > 8);
         };
         setElevation();
         window.addEventListener('scroll', setElevation, { passive: true });
@@ -103,69 +103,112 @@
     }
 
     /* ---------------------------------------------------------------
-     * Testimonial slider
+     * Review carousel: one card per step
+     *
+     * The track is a native scroll-snap container, so touch swipe, trackpad
+     * and keyboard scrolling already work. This adds arrows, dots and a
+     * timed advance on top, and wraps round at either end.
      * ------------------------------------------------------------- */
-    const slider = document.querySelector('[data-slider]');
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+        const track = carousel.querySelector('[data-carousel-track]');
+        if (!track || track.children.length < 2) return;
 
-    if (slider) {
-        const slides = Array.from(slider.querySelectorAll('[data-slide]'));
-        const dots = Array.from(slider.querySelectorAll('[data-slide-to]'));
-        const total = slides.length;
-        let index = 0;
+        const items = Array.from(track.children);
+        const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+        let dots = [];
         let timer = null;
 
-        const show = (next) => {
-            index = (next + total) % total;
-            slides.forEach((slide, i) => {
-                const active = i === index;
-                slide.classList.toggle('opacity-0', !active);
-                slide.classList.toggle('pointer-events-none', !active);
-                slide.classList.toggle('translate-y-3', !active);
-                slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-            });
-            dots.forEach((dot, i) => {
-                const active = i === index;
-                // The button is the (accessible-size) hit area; the span is the dot.
-                const mark = dot.querySelector('[data-slide-dot]') || dot;
-                mark.classList.toggle('w-8', active);
-                mark.classList.toggle('bg-amber-500', active);
-                mark.classList.toggle('w-2.5', !active);
-                mark.classList.toggle('bg-ink-950/20', !active);
-                dot.setAttribute('aria-current', active ? 'true' : 'false');
-            });
+        // Distance between two neighbouring cards, gap included.
+        const step = () => items[1].offsetLeft - items[0].offsetLeft || track.clientWidth;
+        // Last position that still fills the track (two cards visible on desktop).
+        const lastStop = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
+        const current = () => Math.round(track.scrollLeft / step());
+
+        const go = (index) => {
+            const last = lastStop();
+            const next = index > last ? 0 : index < 0 ? last : index;
+            track.scrollTo({ left: next * step(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         };
 
-        const start = () => {
-            if (prefersReducedMotion) return;
-            stop();
-            timer = window.setInterval(() => show(index + 1), 7000);
+        const markDots = () => {
+            const active = current();
+            dots.forEach((dot, i) => dot.setAttribute('aria-current', i === active ? 'true' : 'false'));
         };
+
+        const buildDots = () => {
+            if (!dotsWrap) return;
+            const count = lastStop() + 1;
+            if (count === dots.length) return;
+            dotsWrap.textContent = '';
+            dots = [];
+            for (let i = 0; i < count; i += 1) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('data-carousel-dot', '');
+                dot.setAttribute('aria-label', 'Show review ' + (i + 1));
+                dot.appendChild(document.createElement('span'));
+                dot.addEventListener('click', () => {
+                    go(i);
+                    start();
+                });
+                dotsWrap.appendChild(dot);
+                dots.push(dot);
+            }
+            markDots();
+        };
+
         const stop = () => {
             if (timer) window.clearInterval(timer);
             timer = null;
         };
+        const start = () => {
+            stop();
+            if (prefersReducedMotion) return;
+            timer = window.setInterval(() => go(current() + 1), 5000);
+        };
 
-        dots.forEach((dot, i) =>
-            dot.addEventListener('click', () => {
-                show(i);
-                start();
-            })
-        );
-
-        slider.querySelectorAll('[data-slide-step]').forEach((button) =>
+        carousel.querySelectorAll('[data-carousel-prev]').forEach((button) =>
             button.addEventListener('click', () => {
-                show(index + Number(button.dataset.slideStep));
+                go(current() - 1);
+                start();
+            })
+        );
+        carousel.querySelectorAll('[data-carousel-next]').forEach((button) =>
+            button.addEventListener('click', () => {
+                go(current() + 1);
                 start();
             })
         );
 
-        slider.addEventListener('mouseenter', stop);
-        slider.addEventListener('mouseleave', start);
-        slider.addEventListener('focusin', stop);
+        let frame = null;
+        track.addEventListener(
+            'scroll',
+            () => {
+                if (frame) return;
+                frame = window.requestAnimationFrame(() => {
+                    frame = null;
+                    markDots();
+                });
+            },
+            { passive: true }
+        );
 
-        show(0);
+        // Hands off while the visitor is reading or dragging.
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+        carousel.addEventListener('focusin', stop);
+        carousel.addEventListener('focusout', start);
+        track.addEventListener('touchstart', stop, { passive: true });
+        track.addEventListener('touchend', start, { passive: true });
+
+        window.addEventListener('resize', () => {
+            buildDots();
+            markDots();
+        });
+
+        buildDots();
         start();
-    }
+    });
 
     /* ---------------------------------------------------------------
      * Gallery lightbox
@@ -191,11 +234,13 @@
             lastFocused = document.activeElement;
             render(i);
             lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
             document.body.style.overflow = 'hidden';
             lightbox.querySelector('[data-lightbox-close]').focus({ preventScroll: true });
         };
 
         const close = () => {
+            lightbox.classList.remove('flex');
             lightbox.classList.add('hidden');
             document.body.style.overflow = '';
             if (lastFocused) lastFocused.focus({ preventScroll: true });

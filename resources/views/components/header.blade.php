@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#120F0C">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{{ Str::before(url()->full(), '?') }}">
 <link rel="icon" href="{{ Asset::url('assets/img/favicon.jpg') }}" type="image/jpg">
 
@@ -21,9 +21,10 @@
 {{-- Preloaded so both faces are in place for the first paint: without this the
      browser fetches them only after style resolution, which pushes FCP out by
      ~600 ms and swaps the text in late enough to shift the layout. --}}
-<link rel="preload" as="font" type="font/woff2" href="{{ Asset::url('assets/fonts/archivo-variable.woff2') }}"
-    crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{{ Asset::url('assets/fonts/inter-variable.woff2') }}" crossorigin>
+@foreach ([400, 500, 600, 700] as $fontWeight)
+    <link rel="preload" as="font" type="font/woff2"
+        href="{{ Asset::url('assets/fonts/poppins-' . $fontWeight . '.woff2') }}" crossorigin>
+@endforeach
 
 {{-- The whole stylesheet gzips to ~11 KB, so inlining it removes the only
      render-blocking request on the critical path. --}}
@@ -80,49 +81,6 @@
 </script>
 <!-- End Google Tag Manager -->
 
-@php
-    $schema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'HomeAndConstructionBusiness',
-        'name' => $site['name'],
-        'url' => $site['url'] . '/',
-        'logo' => $site['url'] . '/assets/img/img-logo.png',
-        'image' => $site['url'] . '/assets/img/image-1.jpg',
-        'telephone' => $site['phone_e164'],
-        'email' => $site['email'],
-        'description' => 'Trust Falcon Brickworks NYC for top-notch brick repair and replacement services in New York City. Contact us today for a free estimate!',
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => $site['address']['street'],
-            'addressLocality' => 'New York',
-            'addressRegion' => $site['address']['region'],
-            'postalCode' => $site['address']['postal_code'],
-            'addressCountry' => 'US',
-        ],
-        'areaServed' => [],
-        'makesOffer' => [],
-        'openingHours' => 'Mo-Sa 06:00-23:30',
-        'priceRange' => '$$$$',
-    ];
-
-    foreach ($site['boroughs'] as $borough) {
-        $schema['areaServed'][] = ['@type' => 'Place', 'name' => $borough];
-    }
-
-    foreach ($site['services'] as $offered) {
-        $schema['makesOffer'][] = [
-            '@type' => 'Offer',
-            'itemOffered' => [
-                '@type' => 'Service',
-                'name' => $offered['title'],
-                'url' => $site['url'] . '/' . $offered['slug'],
-            ],
-        ];
-    }
-
-    $schemaJson = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-@endphp
-<script type="application/ld+json">
-{!! $schemaJson !!}
-</script>
+{{-- Business + website schema on every page; pages add their own through the head stack. --}}
+<script type="application/ld+json">{!! \App\Support\Schema::json(\App\Support\Schema::site()) !!}</script>
 @stack('head')

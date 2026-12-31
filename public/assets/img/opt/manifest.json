@@ -150,7 +150,7 @@
  "image-2.jpg": {
   "width": 1200,
   "height": 1600,
-  "hash": "d5a29a2a30f8",
+  "hash": "913a1c8ca188",
   "alpha": false,
   "widths": [
    400,
@@ -163,7 +163,7 @@
  "image-3.jpg": {
   "width": 1200,
   "height": 1600,
-  "hash": "ecf4fe69244d",
+  "hash": "d765725ef444",
   "alpha": false,
   "widths": [
    400,
@@ -186,7 +186,7 @@
  "img-content-01.jpg": {
   "width": 1200,
   "height": 801,
-  "hash": "55e1cd8bf3a4",
+  "hash": "9a307a646664",
   "alpha": false,
   "widths": [
    400,
@@ -199,7 +199,7 @@
  "img-content-02.jpg": {
   "width": 720,
   "height": 396,
-  "hash": "a1e00b6f1268",
+  "hash": "c77a2f0b1879",
   "alpha": false,
   "widths": [
    400,
@@ -211,7 +211,7 @@
  "img-content-03.jpg": {
   "width": 1200,
   "height": 800,
-  "hash": "d22b6cc20b92",
+  "hash": "3860e20169c5",
   "alpha": false,
   "widths": [
    400,
@@ -224,7 +224,7 @@
  "img-content-04.jpg": {
   "width": 980,
   "height": 700,
-  "hash": "9e8a75a63f21",
+  "hash": "0df3e7fc4add",
   "alpha": false,
   "widths": [
    400,
@@ -237,7 +237,7 @@
  "img-header.jpg": {
   "width": 1200,
   "height": 800,
-  "hash": "6137325724ea",
+  "hash": "da8c883faa9c",
   "alpha": false,
   "widths": [
    400,
@@ -246,6 +246,19 @@
    1200
   ],
   "slug": "img-header"
+ },
+ "img-logo-dark.png": {
+  "width": 1000,
+  "height": 250,
+  "hash": "d74bdc2069eb",
+  "alpha": true,
+  "widths": [
+   400,
+   640,
+   960,
+   1000
+  ],
+  "slug": "img-logo-dark"
  },
  "img-logo-footer.png": {
   "width": 173,

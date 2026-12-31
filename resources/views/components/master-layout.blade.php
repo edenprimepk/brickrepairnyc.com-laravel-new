@@ -7,7 +7,7 @@
     @yield('og-tags')
 </head>
 
-<body class="min-h-screen bg-stoneish-50">
+<body class="min-h-screen bg-paper-50">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PT9RGLM5" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>

@@ -45,31 +45,26 @@
         'eyebrow' => 'Legal',
         'title' => 'Privacy Policy',
         'subtitle' =>
-            'At <a href="/" class="text-amber-400 underline underline-offset-2">Falcon Brickworks NYC</a>, a trusted brick repair and masonry contractor serving New York City, we value the privacy and security of our clients\' personal information. This policy outlines how we collect, use, and safeguard your data in the course of providing our services.',
-        'image' => 'img-content-03.jpg',
+            'At <a href="/" class="font-medium text-gold-700 underline underline-offset-2">Falcon Brickworks NYC</a>, a trusted brick repair and masonry contractor serving New York City, we value the privacy and security of our clients\' personal information. This policy outlines how we collect, use, and safeguard your data in the course of providing our services.',
+        'image' => false,
         'crumbs' => ['Privacy Policy' => null],
     ])
 
     <section class="section">
         <div class="container max-w-3xl">
-            <ol class="space-y-6">
+            <ol class="border-t border-paper-300">
                 @foreach ($sections as $index => $section)
-                    <li data-reveal class="rounded-xl border border-stoneish-200 bg-white p-6 shadow-card sm:p-8">
-                        <div class="flex items-start gap-4">
-                            <span
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-clay-100 font-display text-sm font-bold text-clay-600">
-                                {{ $index + 1 }}
-                            </span>
-                            <div>
-                                <h2 class="text-lg sm:text-xl">{{ $section['title'] }}</h2>
-                                <p class="mt-3 text-[15px] leading-relaxed text-ink-600">{{ $section['body'] }}</p>
-                            </div>
+                    <li data-reveal class="flex items-start gap-6 border-b border-paper-300 py-8">
+                        <span class="numeral w-10 shrink-0 text-3xl">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <div>
+                            <h2 class="text-xl font-semibold sm:text-2xl lg:text-2xl">{{ $section['title'] }}</h2>
+                            <p class="mt-3 text-base leading-relaxed text-coal-600">{{ $section['body'] }}</p>
                         </div>
                     </li>
                 @endforeach
             </ol>
 
-            <p data-reveal class="mt-10 rounded-xl border border-stoneish-200 bg-stoneish-100 p-6 text-[15px] leading-relaxed text-ink-700">
+            <p data-reveal class="mt-10 rounded-2xl bg-paper-100 p-7 font-display text-lg font-semibold leading-relaxed text-coal-900">
                 As a licensed and experienced contractor in NYC, we operate with the highest standards of integrity,
                 professionalism, and respect for your privacy.
             </p>

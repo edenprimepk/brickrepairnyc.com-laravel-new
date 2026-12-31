@@ -10,8 +10,8 @@
 ## Front end
 
 The public site is Blade + Tailwind CSS. There is no runtime CSS framework. Bootstrap and
-jQuery are gone, and the small amount of behaviour left (mobile drawer, testimonial slider,
-gallery lightbox, scroll reveal, FAQ accordion) lives in `resources/js/site.js` as plain
+jQuery are gone, and the small amount of behaviour left (mobile drawer, review carousel, gallery lightbox,
+scroll reveal, FAQ accordion) lives in `resources/js/site.js` as plain
 vanilla JavaScript.
 
 Lighthouse: **100 / 100 / 100 / 100 on desktop** for every page type, and 99 to 100 on mobile
@@ -23,6 +23,21 @@ Company details, the ten-service catalogue, process steps, testimonials, gallery
 live in `config/site.php`. The nav, footer, service grid, every service detail page and the
 JSON-LD schema read from it, so one edit there updates the whole site.
 
+`/sitemap.xml` is generated on each request by `SitemapController`. Pages are read from the
+route list (every GET route in the `frontend.` group of `routes/web.php`, plus `/blog`) and
+blog posts from the database, so a new page route or a new post is listed on the next request
+with nothing to edit. Pages marked `noindex` are named in `SitemapController::EXCLUDED` (case
+studies for now; remove it there when the page goes live). `public/robots.txt` points to the
+sitemap.
+
+Structured data (JSON-LD) is built by `App\Support\Schema` and printed with the
+`components.schema` partial: business + website on every page, breadcrumbs wherever the page
+hero shows a trail, `Service` on service pages, `FAQPage` on the home page, `AboutPage`,
+`ContactPage`, the services list, the blog index and each post (`BlogPosting`).
+
+Blog posts are written in the admin panel. The `Blog` model removes em dashes when a post is
+read (`App\Support\Text`), so none reach the page; the stored post is not changed.
+
 ### Build
 
 ```bash
@@ -30,7 +45,7 @@ npm install        # once
 
 npm run build      # css + js, run after any Blade or JS change
 npm run build:img  # responsive AVIF/WebP variants, after adding photos
-npm run build:fonts# re-download the self-hosted Archivo + Inter woff2 files
+npm run build:fonts# re-download the self-hosted Poppins woff2 files
 npm run build:all  # all three
 ```
 
@@ -43,8 +58,9 @@ Tailwind classes or JS**, or the new classes will not exist in the stylesheet.
 - **Images.** `scripts/optimize-images.mjs` turns every file in `public/assets/img` into AVIF +
   WebP at 400/640/960/1280/1920 and writes `public/assets/img/opt/manifest.json`.
   `App\Support\Images` reads that manifest; `components/picture.blade.php` renders the
-  `<picture>`. Sources are never modified. Full-bleed backdrops are listed in the script's
-  `BACKDROPS` set and compressed harder, since they sit behind a dark gradient where nobody sees the difference.
+  `<picture>`. Sources are never modified. The one image used as a backdrop (`image-1.jpg`, behind
+  the charcoal CTA band) is listed in the script's `BACKDROPS` set and compressed harder, since
+  it sits under a colour wash where nobody sees the difference.
 - **Backdrops.** `components/backdrop.blade.php` renders decorative hero imagery as a CSS
   background rather than an `<img>`: it is `alt=""`, `aria-hidden` decoration, and keeping it
   out of the DOM means the headline paints without waiting on it. Per-breakpoint rules preserve
@@ -54,7 +70,7 @@ Tailwind classes or JS**, or the new classes will not exist in the stylesheet.
   to ~11 KB, so inlining removes the only render-blocking request. `prose.css` holds the
   `@tailwindcss/typography` output (29% of the old bundle) and is pushed only by the two
   long-form pages, via `tailwind.prose.config.js`.
-- **Fonts.** Archivo and Inter are self-hosted variable woff2 (latin subset, one file each),
+- **Fonts.** Poppins, headings and body alike, is self-hosted as static woff2 (latin subset, one ~8 KB file per weight),
   bundled into `app.css` and preloaded, so text lands in its final face on the first paint, with
   no third-party round trip and no font-swap layout shift.
 - **Third-party.** Google Tag Manager loads on first interaction, or three seconds after
@@ -72,9 +88,31 @@ Tailwind classes or JS**, or the new classes will not exist in the stylesheet.
 
 `resources/views/components/` holds the layout (`master-layout`, `header`, `navbar`, `footer`)
 and the reusable pieces (`contact-form`, `service-card`, `service-detail`, `page-hero`,
-`picture`, `backdrop`, `section-heading`, `faq-accordion`, `cta-band`, `trust-bar`, `icon`).
-The ten service pages under `resources/views/ourServices/` are thin wrappers that set their
-meta tags and hand their `config('site.services.*')` entry to `components.service-detail`.
+`picture`, `backdrop`, `section-heading`, `faq-accordion`, `reviews`, `cta-band`, `trust-bar`,
+`lightbox`, `icon`). The ten service pages under `resources/views/ourServices/` are thin wrappers that set
+their meta tags and hand their `config('site.services.*')` entry to `components.service-detail`.
+
+Pages: home, `/about-us`, `/our-services` plus the ten service pages, `/blog`, `/case-studies`
+(a "coming soon" holding page, `noindex` until it has content), `/contact-us` and the two legal
+pages. The nav groups Blog and Case Studies under **Resources**.
+
+### Design tokens
+
+The look is defined in `tailwind.config.js` and `resources/css/tailwind.css`:
+
+- The palette comes from the logo: `paper` (white page, soft grey panels and hairlines), `coal`
+  (neutral charcoal for text, dark bands and the footer) and `gold` (the one accent).
+- `gold-500` is the logo's own gold and the button fill. It always carries `coal-950` text;
+  white on gold fails contrast. On a white page use `gold-600` for large accents and
+  `gold-700` or darker for small text. Form errors use Tailwind's `red`, not the accent.
+- `font-display` and `font-sans` are both Poppins. Wrap a phrase of a heading in `<em>` to set
+  it in gold.
+- `.btn-primary` / `.btn-dark` / `.btn-outline` / `.btn-light` / `.btn-ghost-light`,
+  `.eyebrow`, `.link-arrow`, `.field`, `.photo` (the rounded photo frame) and `.numeral`.
+
+Classes that only JavaScript sets (`.is-stuck`, `.reveal`, `.is-revealed`) are
+written outside `@layer` at the bottom of `tailwind.css`. Tailwind drops any layered rule whose
+class it cannot find in the Blade templates, so they must stay there.
 
 **A Blade note.** Laravel 8 mis-parses a file that contains both the inline `@php(...)` form and
 a `@php ... @endphp` block, because the raw-block regex pairs the first `@php` with the wrong

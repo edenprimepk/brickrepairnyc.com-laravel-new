@@ -18,20 +18,11 @@ const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 const WIDTHS = [400, 640, 960, 1280, 1920];
 
 /**
- * Full-bleed backdrops sit behind a dark gradient at 25 to 40% opacity, so they
- * survive far heavier compression than a photo the visitor actually looks at.
- * Halving these bytes is the difference between a fast and a slow LCP.
+ * A backdrop sits behind a solid colour wash at low opacity (the CTA band), so
+ * it survives far heavier compression than a photo the visitor actually looks
+ * at. Everything else is shown clean and gets photo quality.
  */
-const BACKDROPS = new Set([
-    'image-1.jpg',
-    'image-2.jpg',
-    'image-3.jpg',
-    'img-header.jpg',
-    'img-content-01.jpg',
-    'img-content-02.jpg',
-    'img-content-03.jpg',
-    'img-content-04.jpg',
-]);
+const BACKDROPS = new Set(['image-1.jpg']);
 const QUALITY = {
     photo: { avif: 42, webp: 66 },
     backdrop: { avif: 30, webp: 50 },

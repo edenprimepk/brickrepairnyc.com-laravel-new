@@ -19,7 +19,7 @@ use App\Http\Controllers\ContactController;
 
 Route::get('/uploads/{path}', function ($path) {
 
-    $imageUrl = 'https://www.blog.edenconstructionny.com/public/uploads/' . $path;
+    $imageUrl = 'https://https://blog.edenprime.net/public/uploads/' . $path;
 
     $image = @file_get_contents($imageUrl);
 
@@ -30,7 +30,6 @@ Route::get('/uploads/{path}', function ($path) {
     return response($image)
         ->header('Content-Type', 'image/png')
         ->header('Cache-Control', 'public, max-age=31536000');
-
 })->where('path', '.*');
 
 
@@ -40,6 +39,8 @@ Route::group(['as' => 'frontend.'], function () {
 
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/contact-us', [HomeController::class, 'ContactUs'])->name('contact-us');
+    Route::get('/about-us', [HomeController::class, 'aboutUs'])->name('about-us');
+    Route::get('/case-studies', [HomeController::class, 'caseStudies'])->name('case-studies');
     Route::get('/our-services', [HomeController::class, 'ourServices'])->name('our-services');
     Route::get('/brick-pointing', [HomeController::class, 'brickPointing'])->name('services.brick-pointing');
     Route::get('/tuckpointing', [HomeController::class, 'tuckpointing'])->name('services.tuckpointing');
@@ -57,8 +58,6 @@ Route::group(['as' => 'frontend.'], function () {
 Route::resource('blog', BlogController::class)->parameters(['blog' => 'slug']);
 Route::post('/contact-us', [ContactController::class, 'contact'])->name('contact.submit');
 
-Route::get('sitemap.xml', function () {
-    $content = '....';
-    return response($content)
-        ->header('Content-Type', 'text/xml');
-});
+// Built on each request from the routes above and the blog table: a page added to
+// the `frontend.` group, or a new blog post, is listed without touching anything.
+Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

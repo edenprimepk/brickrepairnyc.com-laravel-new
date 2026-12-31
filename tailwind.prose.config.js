@@ -7,9 +7,10 @@
  * silently break unrelated layout on these two pages. That is why the prose
  * customisation lives in this theme rather than in `prose-*:` class modifiers.
  */
-const ink = { 950: '#120F0C', 900: '#1A1512', 700: '#3A3129', 600: '#544940' };
-const clay = { 700: '#8C3320', 600: '#A8412A' };
-const stone = { 200: '#E5DCCE' };
+// Same values as tailwind.config.js.
+const coal = { 900: '#18181B', 700: '#3F3F46', 600: '#52525B' };
+const gold = { 800: '#774A0A', 700: '#9A600B', 500: '#EAA94C' };
+const paper = { 200: '#E7E7E4', 300: '#D3D3CF' };
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -23,35 +24,44 @@ module.exports = {
                 DEFAULT: {
                     css: {
                         maxWidth: 'none',
-                        color: ink[600],
-                        '--tw-prose-bold': ink[900],
-                        '--tw-prose-bullets': stone[200],
-                        '--tw-prose-counters': ink[600],
-                        '--tw-prose-quote-borders': stone[200],
-                        '--tw-prose-hr': stone[200],
+                        color: coal[600],
+                        '--tw-prose-bold': coal[900],
+                        '--tw-prose-bullets': gold[500],
+                        '--tw-prose-counters': gold[700],
+                        '--tw-prose-quote-borders': gold[500],
+                        '--tw-prose-quotes': coal[900],
+                        '--tw-prose-hr': paper[200],
                         'h1, h2, h3, h4, h5, h6': {
-                            fontFamily: "Archivo, system-ui, -apple-system, 'Segoe UI', sans-serif",
-                            color: ink[950],
-                            letterSpacing: '-0.01em',
+                            fontFamily: "Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif",
+                            color: coal[900],
+                            fontWeight: '700',
+                            letterSpacing: '-0.02em',
                         },
                         a: {
-                            color: clay[600],
-                            textDecoration: 'none',
+                            color: gold[700],
+                            textDecoration: 'underline',
+                            textDecorationColor: gold[500],
+                            textUnderlineOffset: '3px',
                             fontWeight: '500',
-                            '&:hover': { color: clay[700], textDecoration: 'underline' },
+                            '&:hover': { color: gold[800], textDecorationColor: gold[700] },
                         },
-                        strong: { color: ink[900] },
-                        p: { color: ink[600] },
-                        li: { color: ink[600] },
-                        img: { borderRadius: '0.75rem' },
+                        strong: { color: coal[900] },
+                        p: { color: coal[600] },
+                        li: { color: coal[600] },
+                        blockquote: {
+                            fontFamily: "Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif",
+                            fontWeight: '600',
+                            fontStyle: 'normal',
+                        },
+                        img: { borderRadius: '1rem' },
                         'code::before': { content: 'none' },
                         'code::after': { content: 'none' },
                     },
                 },
                 lg: {
                     css: {
-                        h2: { fontSize: '1.5rem', lineHeight: '1.3' },
-                        h3: { fontSize: '1.25rem', lineHeight: '1.4' },
+                        h2: { fontSize: '1.65rem', lineHeight: '1.25' },
+                        h3: { fontSize: '1.3rem', lineHeight: '1.35' },
                     },
                 },
             },

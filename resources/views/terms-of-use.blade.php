@@ -17,7 +17,7 @@
         'title' => 'Terms of Use',
         'subtitle' =>
             'These terms govern your use of the Falcon Brickworks NYC website. By browsing the site you agree to them in full.',
-        'image' => 'img-content-04.jpg',
+        'image' => false,
         'crumbs' => ['Terms of Use' => null],
     ])
 

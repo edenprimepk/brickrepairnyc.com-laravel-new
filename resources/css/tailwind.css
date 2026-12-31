@@ -6,7 +6,7 @@
 
 @layer base {
     :root {
-        --header-h: 76px;
+        --header-h: 80px;
     }
 
     html {
@@ -16,17 +16,22 @@
     }
 
     body {
-        @apply bg-stoneish-50 font-sans text-ink-700 antialiased;
+        @apply bg-paper-50 font-sans text-coal-600 antialiased;
     }
 
     h1, h2, h3, h4 {
-        @apply font-display text-ink-950;
+        @apply font-display text-coal-900;
         text-wrap: balance;
     }
 
-    h1 { @apply text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl; }
-    h2 { @apply text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl; }
-    h3 { @apply text-xl font-bold leading-snug sm:text-2xl; }
+    h1 { @apply text-[2.1rem] font-bold leading-[1.14] tracking-[-0.025em] sm:text-[2.75rem] sm:leading-[1.12] lg:text-[3.1rem]; }
+    h2 { @apply text-[1.65rem] font-bold leading-[1.22] tracking-[-0.02em] sm:text-[2rem] sm:leading-[1.2] lg:text-[2.35rem]; }
+    h3 { @apply text-lg font-semibold leading-snug tracking-[-0.01em] sm:text-xl; }
+
+    /* <em> inside a heading is the accent: same face and weight, gold. */
+    h1 em, h2 em {
+        @apply not-italic text-gold-600;
+    }
 
     p { text-wrap: pretty; }
 
@@ -39,93 +44,86 @@
     }
 
     :focus-visible {
-        @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-stoneish-50;
+        @apply outline-none ring-2 ring-gold-600 ring-offset-2 ring-offset-paper-50;
     }
 
     ::selection {
-        @apply bg-amber-400 text-ink-950;
+        @apply bg-gold-500 text-coal-950;
     }
 }
 
 @layer components {
     /* ---------- Buttons ---------- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.08em] transition duration-200 ease-out;
+        @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-semibold leading-none transition duration-200 ease-out;
     }
     .btn-primary {
-        @apply btn bg-amber-500 text-ink-950 shadow-card hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-lift active:translate-y-0;
-    }
-    .btn-clay {
-        @apply btn bg-clay-600 text-white shadow-card hover:-translate-y-0.5 hover:bg-clay-500 hover:shadow-lift active:translate-y-0;
+        @apply btn bg-gold-500 text-coal-950 shadow-soft hover:bg-gold-600 active:bg-gold-700;
     }
     .btn-dark {
-        @apply btn bg-ink-950 text-white hover:-translate-y-0.5 hover:bg-ink-800 active:translate-y-0;
+        @apply btn bg-coal-900 text-paper-50 hover:bg-coal-700;
     }
     .btn-outline {
-        @apply btn border border-ink-950/20 bg-transparent text-ink-950 hover:border-ink-950 hover:bg-ink-950 hover:text-white;
+        @apply btn border border-coal-900/25 bg-transparent text-coal-900 hover:border-coal-900 hover:bg-coal-900 hover:text-paper-50;
+    }
+    /* On charcoal surfaces. */
+    .btn-light {
+        @apply btn bg-paper-50 text-coal-900 hover:bg-white;
     }
     .btn-ghost-light {
-        @apply btn border border-white/30 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-ink-950;
+        @apply btn border border-white/40 text-white hover:border-white hover:bg-white hover:text-coal-900;
     }
 
-    /* ---------- Eyebrow / labels ---------- */
-    .eyebrow {
-        @apply inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.22em] text-clay-600;
+    /* Text link with an arrow that steps forward on hover. */
+    .link-arrow {
+        @apply inline-flex items-center gap-2 text-[15px] font-semibold text-gold-700 transition-[gap,color] duration-200 hover:gap-3 hover:text-gold-800;
     }
+
+    /* ---------- Eyebrow: gold diamond + small caps ---------- */
+    .eyebrow,
     .eyebrow-light {
-        @apply inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.22em] text-amber-400;
+        @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em];
     }
+    .eyebrow { @apply text-gold-700; }
+    .eyebrow-light { @apply text-gold-300; }
+    .eyebrow::before,
+    .eyebrow-light::before {
+        content: '';
+        @apply h-[7px] w-[7px] shrink-0 rotate-45 bg-gold-500;
+    }
+    .eyebrow-light::before { @apply bg-gold-400; }
 
     /* ---------- Section rhythm ---------- */
-    .section { @apply py-16 sm:py-20 lg:py-24; }
-    .section-tight { @apply py-12 sm:py-16; }
+    .section { @apply py-20 sm:py-24 lg:py-28; }
+    .section-tight { @apply py-14 sm:py-20; }
 
     /* ---------- Forms ---------- */
     /* min-w-0: a <select> is sized by its widest option and will otherwise
        stretch its grid track past a narrow viewport. */
     .field {
-        @apply block w-full min-w-0 rounded-lg border border-stoneish-200 bg-white px-4 py-3 text-[15px] text-ink-900 shadow-sm transition placeholder:text-ink-500/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25;
-    }
-    .field-dark {
-        @apply block w-full min-w-0 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-3 text-[15px] text-white transition placeholder:text-white/45 focus:border-amber-400 focus:bg-white/10 focus:ring-2 focus:ring-amber-400/30;
+        @apply block w-full min-w-0 rounded-xl border border-paper-300 bg-white px-4 py-3 text-[15px] text-coal-900 transition placeholder:text-coal-400 hover:border-coal-400 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-500/30;
     }
     .field-label {
-        @apply mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-ink-600;
+        @apply mb-1.5 block text-[13px] font-medium text-coal-700;
     }
-    .field-label-dark {
-        @apply mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-white/70;
-    }
-    .field-error { @apply mt-1.5 block text-xs font-medium text-clay-500; }
-    .field-error-dark { @apply mt-1.5 block text-xs font-medium text-amber-300; }
+    .field-error { @apply mt-1.5 block text-xs font-medium text-red-700; }
 
-    /* ---------- Cards ---------- */
+    /* ---------- Surfaces ---------- */
     .card {
-        @apply rounded-xl border border-stoneish-200 bg-white shadow-card transition duration-300;
-    }
-    .card-hover {
-        @apply card hover:-translate-y-1 hover:border-stoneish-300 hover:shadow-lift;
+        @apply rounded-2xl border border-paper-200 bg-white;
     }
 
+    /* Photo frame: every content image on the site sits in one of these, so
+       the corner radius is decided in a single place. */
+    .photo {
+        @apply overflow-hidden rounded-2xl bg-paper-200;
+    }
 
-    /* ---------- Scroll reveal (JS adds .reveal, then .is-revealed) ---------- */
-    .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    /* Big numerals for steps and counters. */
+    .numeral {
+        @apply font-display font-bold leading-none tracking-[-0.03em] text-gold-600;
     }
-    .reveal.is-revealed {
-        opacity: 1;
-        transform: none;
-    }
-    .reveal[data-reveal-delay='1'] { transition-delay: 90ms; }
-    .reveal[data-reveal-delay='2'] { transition-delay: 180ms; }
-    .reveal[data-reveal-delay='3'] { transition-delay: 270ms; }
-    .reveal[data-reveal-delay='4'] { transition-delay: 360ms; }
 
-    /* ---------- Mortar rule: the hairline between brick courses ---------- */
-    .mortar-rule {
-        @apply h-px w-full bg-gradient-to-r from-transparent via-stoneish-300 to-transparent;
-    }
 }
 
 @layer utilities {
@@ -145,15 +143,71 @@
         contain-intrinsic-size: auto 92px;
     }
 
-    .text-shadow-hero { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
-    .anim-delay-1 { animation-delay: 80ms; }
-    .anim-delay-2 { animation-delay: 160ms; }
-    .anim-delay-3 { animation-delay: 240ms; }
+    .anim-delay-1 { animation-delay: 90ms; }
+    .anim-delay-2 { animation-delay: 180ms; }
+    .anim-delay-3 { animation-delay: 270ms; }
 }
+
+/*
+ * State classes that only JavaScript ever sets (resources/js/site.js). They sit
+ * outside @layer on purpose: Tailwind drops any layered rule whose class name
+ * it cannot find in the Blade templates, and these never appear there.
+ */
+
+/* Header: hairline shadow once the page has scrolled. */
+#site-header.is-stuck {
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -12px rgba(24, 24, 27, 0.12);
+}
+
+/* Review carousel: the track scrolls, but shows no scrollbar. Dots are
+   created by the script, so they are styled here by attribute. */
+[data-carousel-track] {
+    scrollbar-width: none;
+}
+[data-carousel-track]::-webkit-scrollbar {
+    display: none;
+}
+[data-carousel-dot] {
+    display: flex;
+    height: 2.75rem;
+    width: 1.5rem;
+    align-items: center;
+    justify-content: center;
+}
+[data-carousel-dot] > span {
+    display: block;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(24, 24, 27, 0.2);
+    transition: width 0.3s, background-color 0.3s;
+}
+[data-carousel-dot][aria-current='true'] {
+    width: 2.5rem;
+}
+[data-carousel-dot][aria-current='true'] > span {
+    width: 2rem;
+    background: #C27F0C;
+}
+
+/* Scroll reveal: JS adds .reveal, then .is-revealed. */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+.reveal[data-reveal-delay='1'] { transition-delay: 90ms; }
+.reveal[data-reveal-delay='2'] { transition-delay: 180ms; }
+.reveal[data-reveal-delay='3'] { transition-delay: 270ms; }
+.reveal[data-reveal-delay='4'] { transition-delay: 360ms; }
 
 /* Admin-authored blog HTML: give legacy markup a sane baseline. */
 .prose :where(img):not(:where([class~='not-prose'] *)) {
-    @apply w-full rounded-xl border border-stoneish-200;
+    @apply w-full rounded-2xl border border-paper-200;
 }
 
 @media (prefers-reduced-motion: reduce) {

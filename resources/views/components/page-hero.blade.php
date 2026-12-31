@@ -1,59 +1,85 @@
 @php
     $site = config('site');
     $crumbs = $crumbs ?? [];
-    $image = $image ?? 'img-header.jpg';
+    // Pass `'image' => false` for text-only pages (legal).
+    $image = $image ?? 'image-3.jpg';
+    $imageAlt = $imageAlt ?? '';
     $eyebrow = $eyebrow ?? null;
     $subtitle = $subtitle ?? null;
     // Pages that render a form anchor to it; the rest send people to /contact-us.
     $ctaHref = $ctaHref ?? '/contact-us';
 @endphp
-<section class="relative overflow-hidden bg-ink-950">
-    <div class="absolute inset-0" aria-hidden="true">
-        @include('components.backdrop', ['src' => $image, 'opacity' => '0.3', 'preload' => true])
-        <div class="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/85 to-ink-900/60"></div>
-        <div class="absolute inset-0 bg-brick-course opacity-25"></div>
-    </div>
+<section class="relative overflow-hidden border-b border-paper-200 bg-paper-100">
+    <div class="pointer-events-none absolute inset-0 bg-bond-dark opacity-[0.045]" aria-hidden="true"></div>
 
-    <div class="container relative pb-14 pt-12 sm:pb-16 sm:pt-16">
-        @if ($crumbs)
-            <nav aria-label="Breadcrumb">
-                <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-white/55">
-                    <li><a href="/" class="transition hover:text-amber-400">Home</a></li>
-                    @foreach ($crumbs as $label => $url)
-                        <li aria-hidden="true" class="text-white/25">
-                            @include('components.icon', ['name' => 'chevron-right', 'class' => 'h-3 w-3'])
-                        </li>
-                        <li>
-                            @if ($url)
-                                <a href="{{ $url }}" class="transition hover:text-amber-400">{{ $label }}</a>
-                            @else
-                                <span class="text-white/90" aria-current="page">{{ $label }}</span>
-                            @endif
-                        </li>
-                    @endforeach
-                </ol>
-            </nav>
-        @endif
+    <div
+        class="container relative grid gap-12 pt-8 sm:pt-10 {{ $image ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] xl:gap-20' : '' }}">
 
-        <div class="mt-7 max-w-3xl">
-            @if ($eyebrow)
-                <p class="eyebrow-light">
-                    <span class="h-px w-6 bg-amber-400"></span>
-                    {{ $eyebrow }}
-                </p>
-            @endif
-            <h1 class="mt-4 !text-white">{{ $title }}</h1>
-            @if ($subtitle)
-                <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-[17px]">{!! $subtitle !!}</p>
+        <div class="pb-14 sm:pb-16 lg:pb-24">
+            @if ($crumbs)
+                @include('components.schema', ['data' => \App\Support\Schema::breadcrumbs($crumbs)])
+                <nav aria-label="Breadcrumb">
+                    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-coal-500">
+                        <li><a href="/" class="transition hover:text-gold-700">Home</a></li>
+                        @foreach ($crumbs as $label => $url)
+                            <li aria-hidden="true" class="text-coal-400">/</li>
+                            <li>
+                                @if ($url)
+                                    <a href="{{ $url }}" class="transition hover:text-gold-700">{{ $label }}</a>
+                                @else
+                                    <span class="font-medium text-coal-900" aria-current="page">{{ $label }}</span>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ol>
+                </nav>
             @endif
 
-            <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ $site['phone_href'] }}" class="btn-primary">
-                    @include('components.icon', ['name' => 'phone', 'class' => 'h-4 w-4'])
-                    {{ $site['phone'] }}
-                </a>
-                <a href="{{ $ctaHref }}" class="btn-ghost-light">Get a free estimate</a>
+            <div class="mt-10 max-w-3xl animate-fade-up lg:mt-14">
+                @if ($eyebrow)
+                    <p class="eyebrow">{{ $eyebrow }}</p>
+                @endif
+                <h1 class="mt-5">{{ $title }}</h1>
+                @if ($subtitle)
+                    <p class="mt-6 max-w-2xl text-base leading-relaxed text-coal-600 sm:text-lg">{!! $subtitle !!}</p>
+                @endif
+
+                <div class="mt-9 flex flex-wrap gap-3">
+                    <a href="{{ $ctaHref }}" class="btn-primary">
+                        Get a free estimate
+                        @include('components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
+                    </a>
+                    <a href="{{ $site['phone_href'] }}" class="btn-outline">
+                        @include('components.icon', ['name' => 'phone', 'class' => 'h-4 w-4'])
+                        {{ $site['phone'] }}
+                    </a>
+                </div>
             </div>
         </div>
+
+        @if ($image)
+            {{-- Large screens only: below that the hero is text, and the page's
+                 own content carries the imagery. --}}
+            <div class="relative hidden self-center pb-16 lg:block" @if (! $imageAlt) aria-hidden="true" @endif>
+                <div class="photo aspect-[5/4] !rounded-3xl shadow-lift">
+                    @include('components.picture', [
+                        'src' => $image,
+                        'alt' => $imageAlt,
+                        'sizes' => '(max-width: 1199px) 400px, 460px',
+                        'maxWidth' => 960,
+                        'class' => 'h-full w-full object-cover',
+                        'wrapperClass' => 'block h-full w-full',
+                        'loading' => 'eager',
+                        'fetchpriority' => 'high',
+                        'desktopOnly' => true,
+                    ])
+                </div>
+                <div
+                    class="absolute -left-8 bottom-24 flex items-center gap-3 rounded-2xl border border-paper-200 bg-white px-5 py-4 shadow-lift">
+                    <span class="numeral text-4xl">{{ $site['years'] }}</span>
+                    <span class="text-[13px] leading-snug text-coal-600">years on<br>NYC masonry</span>
+                </div>
+            </div>
+        @endif
     </div>
 </section>
