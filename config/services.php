@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'crm' => [
+        'website_form_webhook' => env('WEBSITE_FORM_WEBHOOK'),
+    ],
+
 ];
